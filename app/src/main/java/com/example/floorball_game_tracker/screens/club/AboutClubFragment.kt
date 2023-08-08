@@ -7,6 +7,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.inputmethod.InputMethodManager
+import android.widget.Toast
 import androidx.core.content.ContextCompat.getSystemService
 import androidx.databinding.DataBindingUtil
 import com.example.floorball_game_tracker.R
@@ -36,6 +37,8 @@ class AboutClubFragment : Fragment() {
                 // Verbergen van toetsenbord na input
                 val imm = requireContext().getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
                 imm.hideSoftInputFromWindow(it.getWindowToken(), 0)
+                // Adding a Toast
+                Toast.makeText(requireContext(), "${clubName} is your new club name!", Toast.LENGTH_SHORT).show()
             }
         }
 
