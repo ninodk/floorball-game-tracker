@@ -4,10 +4,12 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <data>
+
         <variable
             name="gameBook"
             type="com.example.floorball_game_tracker.screens.game.GameBook" />
     </data>
+
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/constraintGameLayout"
         android:layout_width="match_parent"
@@ -15,36 +17,7 @@
         tools:context=".screens.game.GameFragment">
 
         <TextView
-            android:id="@+id/scoreHome_txt"
-            style="@style/scoreboard_style"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
-            android:layout_marginTop="8dp"
-            android:text="@{gameBook.scoreHome}"
-            android:textAlignment="center"
-            app:layout_constraintBottom_toTopOf="@+id/goalHome_btn"
-            app:layout_constraintEnd_toEndOf="@+id/homeTeam_image"
-            app:layout_constraintHorizontal_bias="0.442"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/homeTeam_image" />
-
-        <TextView
-            android:id="@+id/scoreAway_txt"
-            style="@style/scoreboard_style"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:layout_marginEnd="16dp"
-            android:text="@{gameBook.scoreAway}"
-            android:textAlignment="center"
-            app:layout_constraintBottom_toTopOf="@+id/goalAway_btn"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="@+id/awayTeam_image"
-            app:layout_constraintTop_toBottomOf="@+id/awayTeam_image" />
-
-        <TextView
-            android:id="@+id/homeTeam_txt"
+            android:id="@+id/homeTitle_txt"
             style="@style/scoreboard_style"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -54,7 +27,6 @@
             android:textAlignment="center"
             app:layout_constraintBottom_toTopOf="@+id/homeTeam_image"
             app:layout_constraintEnd_toEndOf="@+id/homeTeam_image"
-            app:layout_constraintHorizontal_bias="0.47"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintVertical_chainStyle="packed" />
@@ -67,9 +39,25 @@
             android:layout_marginTop="16dp"
             android:contentDescription="@string/home_team_image_content_description"
             android:src="@drawable/ic_launcher_background"
+            app:layout_constraintBottom_toTopOf="@+id/homeTeam_txt"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/homeTitle_txt" />
+
+        <TextView
+            android:id="@+id/homeTeam_txt"
+            style="@style/h4_text_style"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="16dp"
+            android:fontFamily="@font/poppins"
+            android:text="@{gameBook.homeTeam}"
+            android:textAlignment="center"
+            android:textSize="16sp"
             app:layout_constraintBottom_toTopOf="@+id/scoreHome_txt"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/homeTeam_txt" />
+            app:layout_constraintTop_toBottomOf="@+id/homeTeam_image"
+            tools:text="Home Team" />
 
         <ImageView
             android:id="@+id/awayTeam_image"
@@ -79,12 +67,27 @@
             android:layout_marginEnd="16dp"
             android:contentDescription="@string/away_team_image_content_description"
             android:src="@drawable/ic_launcher_background"
-            app:layout_constraintBottom_toTopOf="@+id/scoreAway_txt"
+            app:layout_constraintBottom_toTopOf="@+id/awayTeam_txt"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/awayTeam_txt" />
+            app:layout_constraintTop_toBottomOf="@+id/awayTitle_txt" />
 
         <TextView
             android:id="@+id/awayTeam_txt"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:layout_marginEnd="16dp"
+            android:text="@{gameBook.awayTeam}"
+            app:layout_constraintBottom_toTopOf="@+id/scoreAway_txt"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.5"
+            app:layout_constraintStart_toStartOf="@+id/awayTeam_image"
+            app:layout_constraintTop_toBottomOf="@+id/awayTeam_image"
+            tools:text="Away Team"
+            style="@style/h4_text_style" />
+
+        <TextView
+            android:id="@+id/awayTitle_txt"
             style="@style/text_style"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -101,27 +104,57 @@
 
         <Button
             android:id="@+id/goalHome_btn"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="16dp"
             android:text="@string/goal_home_button"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="@+id/scoreHome_txt"
+            app:layout_constraintEnd_toEndOf="@+id/homeTeam_image"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/scoreHome_txt" />
 
+        <TextView
+            android:id="@+id/scoreHome_txt"
+            style="@style/scoreboard_style"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="16dp"
+            android:text="@{gameBook.scoreHomeText}"
+            android:textAlignment="center"
+            app:layout_constraintBottom_toTopOf="@+id/goalHome_btn"
+            app:layout_constraintEnd_toEndOf="@+id/goalHome_btn"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/homeTeam_txt"
+            tools:text="0" />
+
         <Button
             android:id="@+id/goalAway_btn"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="16dp"
             android:layout_marginEnd="16dp"
             android:text="@string/goal_away_button"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="@+id/scoreAway_txt"
+            app:layout_constraintStart_toStartOf="@+id/awayTeam_image"
             app:layout_constraintTop_toBottomOf="@+id/scoreAway_txt" />
+
+        <TextView
+            android:id="@+id/scoreAway_txt"
+            style="@style/scoreboard_style"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:layout_marginEnd="16dp"
+            android:text="@{gameBook.scoreAwayText}"
+            android:textAlignment="center"
+            app:layout_constraintBottom_toTopOf="@+id/goalAway_btn"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="@+id/goalAway_btn"
+            app:layout_constraintTop_toBottomOf="@+id/awayTeam_txt"
+            tools:text="0" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

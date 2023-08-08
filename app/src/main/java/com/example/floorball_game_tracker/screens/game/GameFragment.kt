@@ -26,8 +26,11 @@ class GameFragment : Fragment() {
         binding.gameBook = GameBook()
 
         binding.apply {
-            newGame()
+            gameBook?.newGame()
+            homeTeamTxt.text = gameBook?.homeTeam
+            awayTeamTxt.text = gameBook?.awayTeam
             invalidateAll()
+
             binding.goalHomeBtn.setOnClickListener {
                 gameBook?.updateHomeScore()
                 invalidateAll()
@@ -41,11 +44,5 @@ class GameFragment : Fragment() {
     }
 
     private fun newGame() {
-        binding.apply {
-            gameBook?.newGame()
-            homeTeamTxt.text = gameBook?.homeTeam
-            awayTeamTxt.text = gameBook?.awayTeam
-            invalidateAll()
-        }
     }
 }
