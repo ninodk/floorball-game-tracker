@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Floorball Belgique</string>
+    <string name="hello_blank_fragment">Bonjour fragment vierge</string>
+    <string name="start_game_text">Commencez un match de floorball !</string>
+    <string name="start_game_button">Commence</string>
+    <string name="away_team_text">En déplacement</string>
+    <string name="home_team_text">équipe locale</string>
+    <string name="goal_home_button">but !</string>
+    <string name="goal_away_button">but !</string>
+    <string name="club_name_input_hint">Entrer le nom du nouveau club</string>
+    <string name="club_name_ok_btn">Fini</string>
+    <string name="about_app_menu_item">À propos de l\'application</string>
+</resources>
