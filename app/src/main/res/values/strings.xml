@@ -14,4 +14,6 @@
     <string name="club_name_input_hint">Input New Club Name</string>
     <string name="club_name_ok_btn">Done</string>
     <string name="about_app_menu_item">About the App</string>
+    <string name="switch_to_english">Switch to English</string>
+    <string name="switch_to_french">Switch to French</string>
 </resources>

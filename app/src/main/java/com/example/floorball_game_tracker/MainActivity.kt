@@ -5,6 +5,8 @@ import android.view.Menu
 import android.view.MenuInflater
 import android.view.MenuItem
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.app.AppCompatDelegate
+import androidx.core.os.LocaleListCompat
 import androidx.core.view.MenuProvider
 import androidx.drawerlayout.widget.DrawerLayout
 import androidx.navigation.findNavController
@@ -28,13 +30,26 @@ class MainActivity : AppCompatActivity() {
             }
 
             override fun onMenuItemSelected(menuItem: MenuItem): Boolean {
-                if (menuItem.itemId == R.id.aboutFragment) {
-                    return NavigationUI.onNavDestinationSelected(
-                        menuItem,
-                        findNavController(R.id.navHostFragment)
-                    )
+                return when (menuItem.itemId) {
+                    R.id.aboutFragment -> {
+                        NavigationUI.onNavDestinationSelected(
+                            menuItem, findNavController(R.id.navHostFragment),
+                        )
+                    }
+                    R.id.setLanguageEn -> {
+                        val appLocale: LocaleListCompat = LocaleListCompat.forLanguageTags("en")
+                        // Call this on the main thread as it may require Activity.restart()
+                        AppCompatDelegate.setApplicationLocales(appLocale)
+                        true // true omdat we dit wel afhandelen
+                    }
+                    R.id.setLanguageFr -> {
+                        val appLocale: LocaleListCompat = LocaleListCompat.forLanguageTags("fr")
+                        // Call this on the main thread as it may require Activity.restart()
+                        AppCompatDelegate.setApplicationLocales(appLocale)
+                        true // true omdat we dit wel afhandelen
+                    }
+                    else -> false
                 }
-                return false
             }
         })
 
