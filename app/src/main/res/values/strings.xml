@@ -1,3 +1,13 @@
 <resources>
-    <string name="app_name">floorball-game-tracker</string>
+    <string name="app_name">Floorball Belgium</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="start_game_text">Start a Floorball Game!</string>
+    <string name="start_game_button">Start</string>
+    <string name="away_team_text">Away</string>
+    <string name="home_team_text">Home</string>
+    <string name="home_team_image_content_description">Home Team Image</string>
+    <string name="away_team_image_content_description">Away Team Image</string>
+    <string name="goal_home_button">Goal!</string>
+    <string name="goal_away_button">Goal!</string>
 </resources>
