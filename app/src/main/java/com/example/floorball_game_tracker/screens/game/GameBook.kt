@@ -29,7 +29,6 @@ class GameBook {
         do {
             awayTeam = getRandomTeam()
         } while (homeTeam == awayTeam)
-
     }
     fun updateHomeScore() {
         scoreHome++
