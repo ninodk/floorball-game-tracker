@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/navigation"
+    app:startDestination="@id/homeFragment">
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.example.floorball_game_tracker.screens.home.HomeFragment"
+        android:label="HomeFragment"
+        tools:layout="@layout/fragment_home"
+        >
+        <action
+            android:id="@+id/action_homeFragment_to_gameFragment"
+            app:destination="@id/gameFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/gameFragment"
+        android:name="com.example.floorball_game_tracker.screens.game.GameFragment"
+        android:label="GameFragment"
+        tools:layout="@layout/fragment_game"
+        >
+        <action
+            android:id="@+id/action_gameFragment_to_aboutClubFragment"
+            app:destination="@id/aboutClubFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/aboutClubFragment"
+        android:name="com.example.floorball_game_tracker.screens.club.AboutClubFragment"
+        android:label="AboutClubFragment"
+        tools:layout="@layout/fragment_about_club"
+        />
+    <fragment
+        android:id="@+id/aboutFragment"
+        android:name="com.example.floorball_game_tracker.screens.utils.AboutFragment"
+        android:label="AboutFragment"
+        tools:layout="@layout/fragment_about"
+        />
+</navigation>
