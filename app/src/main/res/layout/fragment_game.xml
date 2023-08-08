@@ -3,13 +3,16 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <data>
+        <variable
+            name="gameBook"
+            type="com.example.floorball_game_tracker.screens.game.GameBook" />
+    </data>
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/constraintGameLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         tools:context=".screens.game.GameFragment">
-
-        <!-- TODO: Update blank fragment layout -->
 
         <TextView
             android:id="@+id/scoreHome_txt"
@@ -18,7 +21,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
             android:layout_marginTop="8dp"
-            android:text="0"
+            android:text="@{gameBook.scoreHome}"
             android:textAlignment="center"
             app:layout_constraintBottom_toTopOf="@+id/goalHome_btn"
             app:layout_constraintEnd_toEndOf="@+id/homeTeam_image"
@@ -33,7 +36,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:layout_marginEnd="16dp"
-            android:text="0"
+            android:text="@{gameBook.scoreAway}"
             android:textAlignment="center"
             app:layout_constraintBottom_toTopOf="@+id/goalAway_btn"
             app:layout_constraintEnd_toEndOf="parent"
