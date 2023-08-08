@@ -26,7 +26,7 @@ class HomeFragment : Fragment() {
         binding = DataBindingUtil.inflate(inflater, R.layout.fragment_home, container, false)
 
         binding.startGameBtn.setOnClickListener { view: View ->
-            view.findNavController().navigate(R.id.action_homeFragment_to_gameFragment)
+            view.findNavController().navigate(HomeFragmentDirections.actionHomeFragmentToGameFragment())
         }
 
         return binding.root

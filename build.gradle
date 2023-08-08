@@ -8,6 +8,8 @@ buildscript {
         }
     }
     dependencies {
+        def nav_version = "2.5.2"
+        classpath "androidx.navigation.safeargs.kotlin:androidx.navigation.safeargs.kotlin.gradle.plugin:$nav_version"
         classpath "com.android.tools.build:gradle:7.0.1"
         classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:1.5.30"
         classpath "org.jlleitschuh.gradle:ktlint-gradle:11.0.0"
