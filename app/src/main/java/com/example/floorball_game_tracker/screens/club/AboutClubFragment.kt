@@ -7,7 +7,6 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.inputmethod.InputMethodManager
 import android.widget.Toast
-import androidx.core.content.ContextCompat.getSystemService
 import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
@@ -16,7 +15,7 @@ import com.example.floorball_game_tracker.databinding.FragmentAboutClubBinding
 
 class AboutClubFragment : Fragment() {
     private lateinit var binding: FragmentAboutClubBinding
-    private val viewModel: AboutClubViewModel by viewModels()
+    private val viewModel: ClubViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

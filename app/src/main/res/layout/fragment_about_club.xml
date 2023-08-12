@@ -6,7 +6,7 @@
     <data>
         <variable
             name="viewModel"
-            type="com.example.floorball_game_tracker.screens.club.AboutClubViewModel" />
+            type="com.example.floorball_game_tracker.screens.club.ClubViewModel" />
     </data>
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"

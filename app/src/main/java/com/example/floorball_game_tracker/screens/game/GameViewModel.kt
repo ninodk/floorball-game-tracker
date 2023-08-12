@@ -7,7 +7,6 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Transformations
-import androidx.lifecycle.ViewModel
 import com.example.floorball_game_tracker.database.games.DatabaseGameDao
 import timber.log.Timber
 import kotlin.random.Random
