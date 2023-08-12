@@ -1,15 +1,18 @@
 package com.example.floorball_game_tracker.screens.game
 
+import android.app.Application
 import android.os.CountDownTimer
 import android.text.format.DateUtils
+import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Transformations
 import androidx.lifecycle.ViewModel
+import com.example.floorball_game_tracker.database.games.DatabaseGameDao
 import timber.log.Timber
 import kotlin.random.Random
 
-class GameViewModel : ViewModel() {
+class GameViewModel(val database: DatabaseGameDao, application: Application) : AndroidViewModel(application) {
 
     private val teams = listOf(
         "Juventus Wizards",

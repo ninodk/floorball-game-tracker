@@ -10,12 +10,23 @@ import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import com.example.floorball_game_tracker.R
+import com.example.floorball_game_tracker.database.FloorballDatabase
 import com.example.floorball_game_tracker.databinding.FragmentGameBinding
 import timber.log.Timber
 
 class GameFragment : Fragment() {
     private lateinit var binding: FragmentGameBinding
-    private val viewModel: GameViewModel by viewModels()
+    private val viewModel: GameViewModel by viewModels {
+        getGameViewModelFactory()
+    }
+
+    private fun getGameViewModelFactory(): GameViewModelFactory {
+        // Get an instance of the appContext to setup the database
+        val appContext = requireNotNull(this.activity).application
+        val dataSource = FloorballDatabase.getInstance(appContext).databaseGameDao
+        // use a factory to pass the database reference to the viewModel
+        return GameViewModelFactory(dataSource, appContext)
+    }
 
     override fun onAttach(context: Context) {
         super.onAttach(context)
