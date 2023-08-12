@@ -95,7 +95,6 @@ class GameViewModel : ViewModel() {
                 _gameStarted.value = false
             }
         }
-
         newGame()
     }
 
