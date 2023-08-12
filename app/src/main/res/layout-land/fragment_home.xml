@@ -21,7 +21,7 @@
             tools:layout="@layout/fragment_about" />
 
         <TextView
-            android:id="@+id/startGame_txt"
+            android:id="@+id/gamesTitle_text"
             style="@style/text_style"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -43,7 +43,7 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/startGame_txt" />
+            app:layout_constraintTop_toBottomOf="@+id/gamesTitle_text" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

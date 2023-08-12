@@ -7,6 +7,7 @@ import android.view.ViewGroup
 import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
+import androidx.navigation.findNavController
 import com.example.floorball_game_tracker.R
 import com.example.floorball_game_tracker.database.FloorballDatabase
 import com.example.floorball_game_tracker.databinding.FragmentAddGameBinding
@@ -44,7 +45,7 @@ class AddGameFragment : Fragment() {
             if (saveEvent) {
                 viewModel.saveGame(binding.inputHomeTeam.text.toString(), binding.inputAwayTeam.text.toString())
                 // navigate to GameFragment
-
+                view?.findNavController()?.navigate(AddGameFragmentDirections.actionAddGameFragmentToGameFragment())
                 viewModel.saveEventDone()
             }
         }

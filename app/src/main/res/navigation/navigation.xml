@@ -13,8 +13,8 @@
         tools:layout="@layout/fragment_home"
         >
         <action
-            android:id="@+id/action_homeFragment_to_gameFragment"
-            app:destination="@id/gameFragment" />
+            android:id="@+id/action_homeFragment_to_addGameFragment"
+            app:destination="@id/addGameFragment" />
     </fragment>
     <fragment
         android:id="@+id/gameFragment"
@@ -43,5 +43,9 @@
         android:name="com.example.floorball_game_tracker.screens.addGame.AddGameFragment"
         android:label="AddGameFragment"
         tools:layout="@layout/fragment_add_game"
-        />
+        >
+        <action
+            android:id="@+id/action_addGameFragment_to_gameFragment"
+            app:destination="@id/gameFragment" />
+    </fragment>
 </navigation>

@@ -26,4 +26,6 @@
     <string name="save_new_game_btn">Save</string>
     <string name="input_hint_home_team">Name Home Team</string>
     <string name="input_hint_away_team">Name Away Team</string>
+    <string name="fab_add_a_game">Add a Game</string>
+    <string name="games_title_text">Games (%d)</string>
 </resources>

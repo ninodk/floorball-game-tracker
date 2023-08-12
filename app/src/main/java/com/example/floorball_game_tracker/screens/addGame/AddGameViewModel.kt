@@ -7,7 +7,9 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
 import com.example.floorball_game_tracker.database.games.DatabaseGame
 import com.example.floorball_game_tracker.database.games.DatabaseGameDao
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class AddGameViewModel(val database: DatabaseGameDao, application: Application) :
     AndroidViewModel(application) {
@@ -40,6 +42,8 @@ class AddGameViewModel(val database: DatabaseGameDao, application: Application) 
     }
 
     suspend fun saveGameToDatabase(game: DatabaseGame) {
-        database.insert(game)
+        return withContext(Dispatchers.IO){
+            database.insert(game)
+        }
     }
 }
