@@ -1,5 +1,7 @@
 package com.example.floorball_game_tracker.screens.game
 
+import android.os.CountDownTimer
+import android.text.format.DateUtils
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Transformations
@@ -8,8 +10,6 @@ import timber.log.Timber
 import kotlin.random.Random
 
 class GameViewModel : ViewModel() {
-    var home = 0
-    var away = 0
 
     private val teams = listOf(
         "Juventus Wizards",
@@ -20,6 +20,30 @@ class GameViewModel : ViewModel() {
         "RLH La Hulpe",
         "Tornado Brussels"
     )
+    companion object {
+        // The game ends when the time is up
+        private const val DONE = 0L
+        // Number of milliseconds in a second
+        private const val ONE_SECOND = 1000L
+
+        private const val ONE_MINUTE = ONE_SECOND * 60
+        // A game of Floorball is 60 minutes
+        private const val COUNTDOWN_TIME = ONE_MINUTE * 60
+    }
+
+    private val timer: CountDownTimer
+
+    private val _currentTime = MutableLiveData<Long>()
+    val currentTime: LiveData<Long>
+        get() = _currentTime
+
+    // The String version of the current time
+    val currentTimeString = Transformations.map(currentTime) { time ->
+        DateUtils.formatElapsedTime(time)
+    }
+
+    var home = 0
+    var away = 0
 
     private val _homeTeam = MutableLiveData<String>()
     val homeTeam: LiveData<String>
@@ -58,6 +82,20 @@ class GameViewModel : ViewModel() {
 
     init {
         Timber.i("init from gameViewModel is called")
+
+        timer = object : CountDownTimer(COUNTDOWN_TIME, ONE_SECOND) {
+
+            override fun onTick(millisUntilFinished: Long) {
+                _currentTime.value = (millisUntilFinished / ONE_SECOND)
+            }
+
+            override fun onFinish() {
+                _currentTime.value = DONE
+                _gameEnded.value = true
+                _gameStarted.value = false
+            }
+        }
+
         newGame()
     }
 
@@ -69,9 +107,9 @@ class GameViewModel : ViewModel() {
         _scoreAway.value = 0
         getRandomTeams()
     }
-
     fun startGame() {
         // TODO: Start Timer
+        timer.start()
         _gameStarted.value = true
     }
 
@@ -85,12 +123,11 @@ class GameViewModel : ViewModel() {
     fun pauseGame() {
         // TODO: timer pauze
         _gamePaused.value = true
+        timer.cancel()
     }
 
     fun endGame() {
-        // TODO: timer stop
-        _gameEnded.value = true
-        _gameStarted.value = false
+        timer.onFinish()
     }
 
     fun goalHomeTeam() {
