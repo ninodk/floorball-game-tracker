@@ -22,4 +22,8 @@
     <string name="pauze_game_button">Pauze</string>
     <string name="score_home_text" translatable="false">%d</string>
     <string name="score_away_text" translatable="false">%d</string>
+    <string name="add_game_title_text">Create a New Game!</string>
+    <string name="save_new_game_btn">Save</string>
+    <string name="input_hint_home_team">Name Home Team</string>
+    <string name="input_hint_away_team">Name Away Team</string>
 </resources>

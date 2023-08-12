@@ -40,6 +40,15 @@ class AddGameFragment : Fragment() {
             lifecycleOwner = this@AddGameFragment.viewLifecycleOwner
         }
 
+        viewModel.saveEvent.observe(viewLifecycleOwner) { saveEvent ->
+            if (saveEvent) {
+                viewModel.saveGame(binding.inputHomeTeam.text.toString(), binding.inputAwayTeam.text.toString())
+                // navigate to GameFragment
+
+                viewModel.saveEventDone()
+            }
+        }
+
         return binding.root
     }
 }

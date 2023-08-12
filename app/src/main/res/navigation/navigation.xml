@@ -38,4 +38,10 @@
         android:label="About the App"
         tools:layout="@layout/fragment_about"
         />
+    <fragment
+        android:id="@+id/addGameFragment"
+        android:name="com.example.floorball_game_tracker.screens.addGame.AddGameFragment"
+        android:label="AddGameFragment"
+        tools:layout="@layout/fragment_add_game"
+        />
 </navigation>
