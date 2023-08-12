@@ -52,37 +52,50 @@ class GameViewModel : ViewModel() {
     val gameStarted: LiveData<Boolean>
         get() = _gameStarted
 
+    private val _gamePaused = MutableLiveData<Boolean>()
+    val gamePaused: LiveData<Boolean>
+        get() = _gamePaused
+
     init {
         Timber.i("init from gameViewModel is called")
+        newGame()
+    }
+
+    private fun newGame() {
+        _gameStarted.value = false
+        _gamePaused.value = false
+        _gameEnded.value = false
         _scoreHome.value = 0
         _scoreAway.value = 0
+        getRandomTeams()
     }
 
     fun startGame() {
-        _homeTeam.value = getRandomTeam()
-        do {
-            _awayTeam.value = getRandomTeam()
-        } while (homeTeam == awayTeam)
+        // TODO: Start Timer
+        _gameStarted.value = true
     }
 
-    private fun getRandomTeam(): String {
+    private fun getRandomTeams() {
         var randomListNumber = Random.nextInt(teams.size)
-        return teams[randomListNumber]
+        _homeTeam.value = teams[randomListNumber]
+        randomListNumber = randomListNumber.plus(1).mod(teams.size)
+        _awayTeam.value = teams[randomListNumber]
     }
 
-    fun pauzeGame() {
+    fun pauseGame() {
         // TODO: timer pauze
+        _gamePaused.value = true
     }
 
     fun endGame() {
         // TODO: timer stop
         _gameEnded.value = true
+        _gameStarted.value = false
     }
 
     fun goalHomeTeam() {
         home++
         _scoreHome.value = home
-        Timber.i("${_scoreHome.value}")
     }
 
     fun goalAwayTeam() {

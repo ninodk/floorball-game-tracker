@@ -32,8 +32,6 @@ class AboutClubFragment : Fragment() {
         binding.apply {
             viewModel = this@AboutClubFragment.viewModel
             lifecycleOwner = this@AboutClubFragment
-
-
         }
         viewModel.saveEvent.observe(viewLifecycleOwner) { saveEvent ->
             if (saveEvent) {

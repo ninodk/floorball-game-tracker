@@ -122,6 +122,7 @@
             android:layout_marginStart="16dp"
             android:layout_marginTop="16dp"
             android:onClick="@{() -> viewModel.goalHomeTeam()}"
+            android:enabled="@{viewModel.gameStarted == true}"
             android:text="@string/goal_home_button"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="@+id/homeTeam_image"
@@ -150,6 +151,7 @@
             android:layout_marginTop="16dp"
             android:layout_marginEnd="16dp"
             android:onClick="@{() -> viewModel.goalAwayTeam()}"
+            android:enabled="@{viewModel.gameStarted == true}"
             android:text="@string/goal_away_button"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
@@ -175,40 +177,44 @@
             android:id="@+id/pauzeGame_btn"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="4dp"
-            android:layout_marginEnd="4dp"
+            android:layout_marginStart="32dp"
+            android:layout_marginEnd="32dp"
             android:layout_marginBottom="8dp"
+            android:onClick="@{() -> viewModel.pauseGame()}"
+            android:enabled="@{viewModel.gameStarted == true}"
             android:text="@string/pauze_game_button"
             app:layout_constraintBottom_toTopOf="@+id/endGame_btn"
-            app:layout_constraintEnd_toStartOf="@+id/scoreAway_txt"
-            app:layout_constraintStart_toEndOf="@+id/scoreHome_txt" />
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
 
         <Button
             android:id="@+id/startGame_btn"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="4dp"
-            android:layout_marginTop="37dp"
-            android:layout_marginEnd="4dp"
+            android:layout_marginStart="32dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="32dp"
             android:layout_marginBottom="8dp"
             android:onClick="@{() -> viewModel.startGame()}"
+            android:enabled="@{viewModel.gameStarted == false}"
             android:text="@string/start_game_button"
             app:layout_constraintBottom_toTopOf="@+id/pauzeGame_btn"
-            app:layout_constraintEnd_toStartOf="@+id/awayTeam_txt"
-            app:layout_constraintStart_toEndOf="@+id/homeTeam_txt"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/timerGame_text" />
 
         <Button
             android:id="@+id/endGame_btn"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="4dp"
-            android:layout_marginEnd="4dp"
+            android:layout_marginStart="32dp"
+            android:layout_marginEnd="32dp"
+            android:onClick="@{() -> viewModel.endGame()}"
+            android:enabled="@{viewModel.gameStarted == true}"
             android:text="@string/end_game_button"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toStartOf="@+id/awayTeam_image"
-            app:layout_constraintHorizontal_bias="0.492"
-            app:layout_constraintStart_toEndOf="@+id/homeTeam_image" />
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

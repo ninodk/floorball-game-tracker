@@ -26,6 +26,7 @@ class GameFragment : Fragment() {
         super.onAttach(activity)
         Timber.i("onAttach Activity")
     }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         Timber.i("onCreate")
@@ -42,7 +43,7 @@ class GameFragment : Fragment() {
 
         binding.apply {
             viewModel = this@GameFragment.viewModel
-            lifecycleOwner = viewLifecycleOwner
+            lifecycleOwner = this@GameFragment
         }
 
         return binding.root
