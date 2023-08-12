@@ -16,4 +16,10 @@
     <string name="about_app_menu_item">About the App</string>
     <string name="switch_to_english">Switch to English</string>
     <string name="switch_to_french">Switch to French</string>
+    <string name="new_game_button">New Game</string>
+    <string name="timerGame_text">TIMER</string>
+    <string name="end_game_button">End</string>
+    <string name="pauze_game_button">Pauze</string>
+    <string name="score_home_text">%d</string>
+    <string name="score_away_text">%d</string>
 </resources>

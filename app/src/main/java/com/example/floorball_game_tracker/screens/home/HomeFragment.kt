@@ -40,11 +40,14 @@ class HomeFragment : Fragment() {
         // Inflate the layout for this fragment
         binding = DataBindingUtil.inflate(inflater, R.layout.fragment_home, container, false)
 
-        binding.startGameBtn.setOnClickListener { view: View ->
-            view.findNavController()
-                .navigate(HomeFragmentDirections.actionHomeFragmentToGameFragment())
-        }
+        binding.apply {
+            lifecycleOwner = lifecycleOwner // GameFragment is ViewLifecycleOwner
 
+            newGameBtn.setOnClickListener {
+                view?.findNavController()
+                    ?.navigate(HomeFragmentDirections.actionHomeFragmentToGameFragment())
+            }
+        }
         return binding.root
     }
 

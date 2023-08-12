@@ -6,8 +6,8 @@
     <data>
 
         <variable
-            name="gameBook"
-            type="com.example.floorball_game_tracker.screens.game.GameBook" />
+            name="viewModel"
+            type="com.example.floorball_game_tracker.screens.game.GameViewModel" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -51,7 +51,7 @@
             android:layout_marginStart="16dp"
             android:layout_marginTop="16dp"
             android:fontFamily="@font/poppins"
-            android:text="@{gameBook.homeTeam}"
+            android:text="@{viewModel.homeTeam}"
             android:textAlignment="center"
             android:textSize="16sp"
             app:layout_constraintBottom_toTopOf="@+id/scoreHome_txt"
@@ -72,19 +72,32 @@
             app:layout_constraintTop_toBottomOf="@+id/awayTitle_txt" />
 
         <TextView
+            android:id="@+id/timerGame_text"
+            style="@style/text_style"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="96dp"
+            android:text="@string/timerGame_text"
+            app:layout_constraintBottom_toTopOf="@+id/startGame_btn"
+            app:layout_constraintEnd_toStartOf="@+id/awayTeam_image"
+            app:layout_constraintStart_toEndOf="@+id/homeTeam_image"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.07999998" />
+
+        <TextView
             android:id="@+id/awayTeam_txt"
+            style="@style/h4_text_style"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:layout_marginEnd="16dp"
-            android:text="@{gameBook.awayTeam}"
+            android:text="@{viewModel.awayTeam}"
             app:layout_constraintBottom_toTopOf="@+id/scoreAway_txt"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="0.5"
             app:layout_constraintStart_toStartOf="@+id/awayTeam_image"
             app:layout_constraintTop_toBottomOf="@+id/awayTeam_image"
-            tools:text="Away Team"
-            style="@style/h4_text_style" />
+            tools:text="Away Team" />
 
         <TextView
             android:id="@+id/awayTitle_txt"
@@ -108,6 +121,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
             android:layout_marginTop="16dp"
+            android:onClick="@{() -> viewModel.goalHomeTeam()}"
             android:text="@string/goal_home_button"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="@+id/homeTeam_image"
@@ -121,7 +135,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
             android:layout_marginTop="16dp"
-            android:text="@{gameBook.scoreHomeText}"
+            android:text="@{viewModel.scoreHomeText}"
             android:textAlignment="center"
             app:layout_constraintBottom_toTopOf="@+id/goalHome_btn"
             app:layout_constraintEnd_toEndOf="@+id/goalHome_btn"
@@ -135,6 +149,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:layout_marginEnd="16dp"
+            android:onClick="@{() -> viewModel.goalAwayTeam()}"
             android:text="@string/goal_away_button"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
@@ -148,13 +163,52 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:layout_marginEnd="16dp"
-            android:text="@{gameBook.scoreAwayText}"
+            android:text="@{viewModel.scoreAwayText}"
             android:textAlignment="center"
             app:layout_constraintBottom_toTopOf="@+id/goalAway_btn"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="@+id/goalAway_btn"
             app:layout_constraintTop_toBottomOf="@+id/awayTeam_txt"
             tools:text="0" />
+
+        <Button
+            android:id="@+id/pauzeGame_btn"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="4dp"
+            android:layout_marginBottom="8dp"
+            android:text="@string/pauze_game_button"
+            app:layout_constraintBottom_toTopOf="@+id/endGame_btn"
+            app:layout_constraintEnd_toStartOf="@+id/scoreAway_txt"
+            app:layout_constraintStart_toEndOf="@+id/scoreHome_txt" />
+
+        <Button
+            android:id="@+id/startGame_btn"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:layout_marginTop="37dp"
+            android:layout_marginEnd="4dp"
+            android:layout_marginBottom="8dp"
+            android:onClick="@{() -> viewModel.startGame()}"
+            android:text="@string/start_game_button"
+            app:layout_constraintBottom_toTopOf="@+id/pauzeGame_btn"
+            app:layout_constraintEnd_toStartOf="@+id/awayTeam_txt"
+            app:layout_constraintStart_toEndOf="@+id/homeTeam_txt"
+            app:layout_constraintTop_toBottomOf="@+id/timerGame_text" />
+
+        <Button
+            android:id="@+id/endGame_btn"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="4dp"
+            android:text="@string/end_game_button"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/awayTeam_image"
+            app:layout_constraintHorizontal_bias="0.492"
+            app:layout_constraintStart_toEndOf="@+id/homeTeam_image" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

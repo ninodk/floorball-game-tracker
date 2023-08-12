@@ -8,12 +8,14 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
 import com.example.floorball_game_tracker.R
 import com.example.floorball_game_tracker.databinding.FragmentGameBinding
 import timber.log.Timber
 
 class GameFragment : Fragment() {
     private lateinit var binding: FragmentGameBinding
+    private val viewModel: GameViewModel by viewModels()
 
     override fun onAttach(context: Context) {
         super.onAttach(context)
@@ -38,23 +40,11 @@ class GameFragment : Fragment() {
         // Inflate the layout for this fragment
         binding = DataBindingUtil.inflate(inflater, R.layout.fragment_game, container, false)
 
-        binding.gameBook = GameBook()
-
         binding.apply {
-            gameBook?.newGame()
-            homeTeamTxt.text = gameBook?.homeTeam
-            awayTeamTxt.text = gameBook?.awayTeam
-            invalidateAll()
-
-            binding.goalHomeBtn.setOnClickListener {
-                gameBook?.updateHomeScore()
-                invalidateAll()
-            }
-            binding.goalAwayBtn.setOnClickListener {
-                gameBook?.updateAwayScore()
-                invalidateAll()
-            }
+            viewModel = this@GameFragment.viewModel
+            lifecycleOwner = viewLifecycleOwner
         }
+
         return binding.root
     }
 
