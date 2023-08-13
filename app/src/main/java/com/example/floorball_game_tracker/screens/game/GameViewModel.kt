@@ -3,32 +3,37 @@ package com.example.floorball_game_tracker.screens.game
 import android.app.Application
 import android.os.CountDownTimer
 import android.text.format.DateUtils
-import androidx.lifecycle.AndroidViewModel
-import androidx.lifecycle.LiveData
-import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.Transformations
+import androidx.lifecycle.*
+import com.example.floorball_game_tracker.database.games.DatabaseGame
 import com.example.floorball_game_tracker.database.games.DatabaseGameDao
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import timber.log.Timber
 import kotlin.random.Random
 
-class GameViewModel(val database: DatabaseGameDao, application: Application) : AndroidViewModel(application) {
+class GameViewModel(val database: DatabaseGameDao, application: Application) :
+    AndroidViewModel(application) {
 
-    private val teams = listOf(
-        "Juventus Wizards",
-        "Stimulo Spartans",
-        "Atom Eagles",
-        "TMD Aalst Black",
-        "Fireballs Tielt",
-        "RLH La Hulpe",
-        "Tornado Brussels"
-    )
+//    private val teams = listOf(
+//        "Juventus Wizards",
+//        "Stimulo Spartans",
+//        "Atom Eagles",
+//        "TMD Aalst Black",
+//        "Fireballs Tielt",
+//        "RLH La Hulpe",
+//        "Tornado Brussels"
+//    )
+
     companion object {
         // The game ends when the time is up
         private const val DONE = 0L
+
         // Number of milliseconds in a second
         private const val ONE_SECOND = 1000L
 
         private const val ONE_MINUTE = ONE_SECOND * 60
+
         // A game of Floorball is 60 minutes
         private const val COUNTDOWN_TIME = ONE_MINUTE * 60
     }
@@ -46,6 +51,14 @@ class GameViewModel(val database: DatabaseGameDao, application: Application) : A
 
     var home = 0
     var away = 0
+
+    private lateinit var games: List<DatabaseGame>
+    private val _numberOfGames = MutableLiveData<Int>()
+    val numberOfGames: LiveData<Int>
+        get() = _numberOfGames
+    val numberOfGamesText = Transformations.map(numberOfGames) { number ->
+        number.toString()
+    }
 
     private val _homeTeam = MutableLiveData<String>()
     val homeTeam: LiveData<String>
@@ -97,28 +110,38 @@ class GameViewModel(val database: DatabaseGameDao, application: Application) : A
                 _gameStarted.value = false
             }
         }
-        newGame()
+        getNumberOfGames()
+        initializeGame()
     }
 
-    private fun newGame() {
+    private fun initializeGame() {
         _gameStarted.value = false
         _gamePaused.value = false
         _gameEnded.value = false
         _scoreHome.value = 0
         _scoreAway.value = 0
-        getRandomTeams()
+        initializeTeams()
     }
+
+    private fun initializeTeams() {
+        viewModelScope.launch {
+            games = getAllGamesFromDatabase()
+            var randomListNumber = Random.nextInt(games.size)
+            _homeTeam.value = games.get(randomListNumber).homeTeam
+            _awayTeam.value = games.get(randomListNumber).awayTeam
+        }
+    }
+
+    private fun getNumberOfGames() {
+        viewModelScope.launch {
+            _numberOfGames.value = getNumberOfGamesFromDatabase()
+        }
+    }
+
     fun startGame() {
         // TODO: Start Timer
         timer.start()
         _gameStarted.value = true
-    }
-
-    private fun getRandomTeams() {
-        var randomListNumber = Random.nextInt(teams.size)
-        _homeTeam.value = teams[randomListNumber]
-        randomListNumber = randomListNumber.plus(1).mod(teams.size)
-        _awayTeam.value = teams[randomListNumber]
     }
 
     fun pauseGame() {
@@ -139,5 +162,18 @@ class GameViewModel(val database: DatabaseGameDao, application: Application) : A
     fun goalAwayTeam() {
         away++
         _scoreAway.value = away
+    }
+
+    // Suspend functions
+    private suspend fun getAllGamesFromDatabase(): List<DatabaseGame> {
+        return withContext(Dispatchers.IO) {
+            database.getAllGames()
+        }
+    }
+
+    private suspend fun getNumberOfGamesFromDatabase(): Int {
+        return withContext(Dispatchers.IO) {
+            database.numberOfGames()
+        }
     }
 }

@@ -8,6 +8,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import com.example.floorball_game_tracker.R
 import com.example.floorball_game_tracker.database.FloorballDatabase
@@ -16,7 +17,7 @@ import timber.log.Timber
 
 class GameFragment : Fragment() {
     private lateinit var binding: FragmentGameBinding
-    private val viewModel: GameViewModel by viewModels {
+    private val sharedViewModel: GameViewModel by activityViewModels{
         getGameViewModelFactory()
     }
 
@@ -53,7 +54,7 @@ class GameFragment : Fragment() {
         binding = DataBindingUtil.inflate(inflater, R.layout.fragment_game, container, false)
 
         binding.apply {
-            viewModel = this@GameFragment.viewModel
+            viewModel = this@GameFragment.sharedViewModel
             lifecycleOwner = this@GameFragment
         }
 
