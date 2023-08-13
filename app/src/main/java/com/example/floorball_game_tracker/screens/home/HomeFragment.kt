@@ -10,7 +10,6 @@ import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.navigation.Navigation
-import androidx.navigation.findNavController
 import com.example.floorball_game_tracker.R
 import com.example.floorball_game_tracker.database.FloorballDatabase
 import com.example.floorball_game_tracker.databinding.FragmentHomeBinding

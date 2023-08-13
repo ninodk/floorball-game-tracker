@@ -41,8 +41,8 @@ class AddGameViewModel(val database: DatabaseGameDao, application: Application) 
         }
     }
 
-    suspend fun saveGameToDatabase(game: DatabaseGame) {
-        return withContext(Dispatchers.IO){
+    private suspend fun saveGameToDatabase(game: DatabaseGame) {
+        return withContext(Dispatchers.IO) {
             database.insert(game)
         }
     }
