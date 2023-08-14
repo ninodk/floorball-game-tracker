@@ -6,6 +6,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
@@ -56,8 +57,12 @@ class HomeFragment : Fragment() {
             newGameFab?.setOnClickListener(Navigation.createNavigateOnClickListener(R.id.addGameFragment))
         }
         // val adapter = GameAdapter(viewModel.games.value ?: listOf()) // als er een waarde inzit geven we die mee, anders een lege lijst
-        val adapter = GameAdapter()
-
+        val adapter = GameAdapter(
+            GamesListener {
+                gameId ->
+                Toast.makeText(context, "$gameId", Toast.LENGTH_SHORT).show()
+            }
+        )
         binding.gamesList?.adapter = adapter
         viewModel.games.observe(viewLifecycleOwner) {
 //            adapter.gameData = it
