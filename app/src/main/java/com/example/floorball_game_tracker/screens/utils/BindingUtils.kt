@@ -7,8 +7,8 @@ import com.example.floorball_game_tracker.R
 import com.example.floorball_game_tracker.screens.home.GameApiStatus
 
 @BindingAdapter("gameApiStatus")
- fun ImageView.bindStatus(status: GameApiStatus){
-    when(status) {
+fun ImageView.bindStatus(status: GameApiStatus) {
+    when (status) {
         GameApiStatus.LOADING -> {
             visibility = View.VISIBLE
             setImageResource(R.drawable.loading_animation)
@@ -21,4 +21,4 @@ import com.example.floorball_game_tracker.screens.home.GameApiStatus
             visibility = View.GONE
         }
     }
- }
+}
