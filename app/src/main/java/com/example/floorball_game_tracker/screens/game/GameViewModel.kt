@@ -14,7 +14,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import timber.log.Timber
-import kotlin.random.Random
 
 class GameViewModel(val database: DatabaseGameDao, application: Application) :
     AndroidViewModel(application) {
@@ -95,7 +94,6 @@ class GameViewModel(val database: DatabaseGameDao, application: Application) :
                 _gameStarted.value = false
             }
         }
-
     }
 
     fun initializeGame(gameId: Long) {
@@ -108,7 +106,6 @@ class GameViewModel(val database: DatabaseGameDao, application: Application) :
             _awayTeam.value = _selectedGame.value?.awayTeam
             _scoreHome.value = _selectedGame.value?.scoreHome?.toInt() ?: 0
             _scoreAway.value = _selectedGame.value?.scoreAway?.toInt() ?: 0
-
         }
     }
 

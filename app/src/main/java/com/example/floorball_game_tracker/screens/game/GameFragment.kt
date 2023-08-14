@@ -54,7 +54,6 @@ class GameFragment : Fragment() {
         binding.apply {
             viewModel = this@GameFragment.viewModel
             lifecycleOwner = this@GameFragment.viewLifecycleOwner
-
         }
         viewModel.initializeGame(args.gameId)
         return binding.root
