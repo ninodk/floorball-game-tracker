@@ -13,11 +13,9 @@ data class DatabaseGame(
     var gameId: Long = 0L,
 
     @ColumnInfo(name = "homeTeam")
-    @Json(name = "date")
     var homeTeam: String = "",
 
     @ColumnInfo(name = "awayTeam")
-    @Json(name = "time")
     var awayTeam: String = "",
 
     @ColumnInfo(name = "scoreAway")
@@ -26,7 +24,7 @@ data class DatabaseGame(
     @ColumnInfo(name = "scoreHome")
     var scoreHome: String = ""
 )
-//extensie functie
+// extensie functie
 fun List<DatabaseGame>.asDomainModel() : List<Game> {
     return map {
         Game(
