@@ -7,7 +7,7 @@
 
         <variable
             name="game"
-            type="com.example.floorball_game_tracker.database.games.DatabaseGame" />
+            type="com.example.floorball_game_tracker.domain.Game" />
 
         <variable
             name="clickListener"

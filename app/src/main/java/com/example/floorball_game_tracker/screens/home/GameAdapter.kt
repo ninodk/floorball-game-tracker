@@ -6,13 +6,13 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.example.floorball_game_tracker.R
-import com.example.floorball_game_tracker.database.games.DatabaseGame
 import com.example.floorball_game_tracker.databinding.GameListRowItemBinding
+import com.example.floorball_game_tracker.domain.Game
 
 /**
  * ListAdapter krijgt de game data binnen door de submitlist die wordt aangeroepen in HomeFragment
  */
-class GameAdapter(val clickListener: GamesListener) : ListAdapter<DatabaseGame, ViewHolder>(GameDiffCallback()) {
+class GameAdapter(val clickListener: GamesListener) : ListAdapter<Game, ViewHolder>(GameDiffCallback()) {
     // Aanmaken van de nieuwe views (wordt opgeroepen door Layout Manager)
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) = ViewHolder.from(parent)
 
@@ -32,7 +32,7 @@ class GameAdapter(val clickListener: GamesListener) : ListAdapter<DatabaseGame, 
  */
 class ViewHolder(val binding: GameListRowItemBinding) : RecyclerView.ViewHolder(binding.root) {
 
-    fun bind(clickListener: GamesListener, gameItem: DatabaseGame) {
+    fun bind(clickListener: GamesListener, gameItem: Game) {
         binding.gameItemHomeText.text = gameItem.homeTeam
         binding.gameItemAwayText.text = gameItem.awayTeam
         //  Ter voorbeeld
@@ -53,15 +53,15 @@ class ViewHolder(val binding: GameListRowItemBinding) : RecyclerView.ViewHolder(
     }
 }
 
-class GameDiffCallback : DiffUtil.ItemCallback<DatabaseGame>() {
-    override fun areItemsTheSame(oldGame: DatabaseGame, newGame: DatabaseGame): Boolean {
+class GameDiffCallback : DiffUtil.ItemCallback<Game>() {
+    override fun areItemsTheSame(oldGame: Game, newGame: Game): Boolean {
         return oldGame.gameId == newGame.gameId
     }
 
-    override fun areContentsTheSame(oldGame: DatabaseGame, newGame: DatabaseGame): Boolean {
+    override fun areContentsTheSame(oldGame: Game, newGame: Game): Boolean {
         return oldGame == newGame // werkt perfect aangezien het een data klasse is
     }
 }
 class GamesListener(val clickListener: (gameId: Long) -> Unit) {
-    fun onClick(databaseGame: DatabaseGame) = clickListener(databaseGame.gameId)
+    fun onClick(game: Game) = clickListener(game.gameId)
 }

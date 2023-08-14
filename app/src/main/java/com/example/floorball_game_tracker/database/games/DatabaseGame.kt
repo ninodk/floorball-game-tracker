@@ -4,7 +4,6 @@ import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 import com.example.floorball_game_tracker.domain.Game
-import com.squareup.moshi.Json
 
 @Entity(tableName = "floorball_game_table")
 data class DatabaseGame(
@@ -25,13 +24,14 @@ data class DatabaseGame(
     var scoreHome: String = ""
 )
 // extensie functie
-fun List<DatabaseGame>.asDomainModel() : List<Game> {
+fun List<DatabaseGame>.asDomainModel(): List<Game> {
     return map {
         Game(
+            gameId = it.gameId,
             homeTeam = it.homeTeam,
             awayTeam = it.awayTeam,
-            homeScore = it.scoreHome.toInt(),
-            awayScore = it.scoreAway.toInt()
+            homeScore = it.scoreHome,
+            awayScore = it.scoreAway
         )
     }
 }

@@ -1,8 +1,9 @@
 package com.example.floorball_game_tracker.domain
 
-class Game(
-    homeTeam: String,
-    awayTeam: String,
-    homeScore: Int,
-    awayScore: Int
+data class Game(
+    val gameId: Long,
+    val homeTeam: String,
+    val awayTeam: String,
+    val homeScore: String,
+    val awayScore: String
 )
