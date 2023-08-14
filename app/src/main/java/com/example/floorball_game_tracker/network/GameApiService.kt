@@ -15,7 +15,7 @@ interface GameApiService {
 
     @Headers("x-rapidapi-key: 0f6e07b444msh08b37169106220dp16a92ajsn61227b6a18b3")
 
-    @GET("games/")
+    @GET("games/?id=1")
     fun getGames(): Deferred<ApiGame>
 
     companion object {
