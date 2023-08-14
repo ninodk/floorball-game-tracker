@@ -11,17 +11,19 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 class GameRepository(private val database: FloorballDatabase) {
+
     /**
      * LiveData database game objecten van de database omzetten in domein objecten met transformations
      */
-    val games: LiveData<List<Game>> = Transformations.map(database.databaseGameDao.getAllGamesAsLiveData()){
-        it.asDomainModel()
-    }
+    val games: LiveData<List<Game>> =
+        Transformations.map(database.databaseGameDao.getAllGamesAsLiveData()) {
+            it.asDomainModel()
+        }
     /**
      * refreshGames() - request naar API en nieuwe versie bewaren in db
      */
-    suspend fun refreshGames(){
-        withContext(Dispatchers.IO){
+    suspend fun refreshGames() {
+        withContext(Dispatchers.IO) {
             val games = GameApiService.INSTANCE.getGames().await()
             // * - kotlin spread operator, spreads de array in verschillende velden
             // converteerd een lijst van games naar het vararg type
