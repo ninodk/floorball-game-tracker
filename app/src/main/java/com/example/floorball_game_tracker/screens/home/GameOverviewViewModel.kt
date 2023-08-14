@@ -1,22 +1,23 @@
 package com.example.floorball_game_tracker.screens.home
 
+import android.app.Application
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Transformations
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.floorball_game_tracker.database.FloorballDatabase
 import com.example.floorball_game_tracker.database.games.DatabaseGame
-import com.example.floorball_game_tracker.database.games.DatabaseGameDao
-import com.example.floorball_game_tracker.network.GameApiService
-import kotlinx.coroutines.Dispatchers
+import com.example.floorball_game_tracker.repository.GameRepository
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
-import timber.log.Timber
 
 enum class GameApiStatus { LOADING, ERROR, DONE }
 
-class GameOverviewViewModel(val database: DatabaseGameDao) : ViewModel() {
-    val games = database.getAllGamesAsLiveData()
+class GameOverviewViewModel(application: Application) : ViewModel() {
+    private val database = FloorballDatabase.getInstance(application.applicationContext)
+    private val gameRepository = GameRepository(database)
+
+    val games = gameRepository.games
 
     private val _gamesFromAPI = MutableLiveData<List<DatabaseGame>>()
     val gamesFromAPI: LiveData<List<DatabaseGame>>
@@ -38,37 +39,40 @@ class GameOverviewViewModel(val database: DatabaseGameDao) : ViewModel() {
         /**
          * Hier mogen geen suspend functies aangeroepen worden
          */
-        //getGameFromApi()
-        initializeLiveData()
+        // getGameFromApi()
+        initializeData()
     }
 
-    private fun getGameFromApi() {
+//    private fun getGameFromApi() {
+//        viewModelScope.launch {
+//            var getGamesDeferred = GameApiService.INSTANCE.getGames()
+//
+//            try {
+//                _status.value = GameApiStatus.LOADING
+//                var result = getGamesDeferred.await()
+//                _status.value = GameApiStatus.DONE
+//                Timber.i("${result.response[0]}")
+//                _gamesFromAPI.value = listOf(result.response[0])
+//
+//            } catch (e: Exception) {
+//                _status.value = GameApiStatus.ERROR
+//                _gamesFromAPI.value = listOf()
+//            }
+//        }
+//    }
+
+    private fun initializeData() {
         viewModelScope.launch {
-            var getGamesDeferred = GameApiService.INSTANCE.getGames()
-
-            try {
-                _status.value = GameApiStatus.LOADING
-                var result = getGamesDeferred.await()
-                _status.value = GameApiStatus.DONE
-                Timber.i("${result.response[0]}")
-                _gamesFromAPI.value = listOf(result.response[0])
-
-            } catch (e: Exception) {
-                _status.value = GameApiStatus.ERROR
-                _gamesFromAPI.value = listOf()
-            }
+            _status.value = GameApiStatus.LOADING
+            gameRepository.refreshGames()
+            _numberOfGames.value = gameRepository.games.value?.size
+            _status.value = GameApiStatus.DONE
         }
     }
 
-    fun initializeLiveData() {
-        viewModelScope.launch {
-            _numberOfGames.value = getNumberOfGamesFromDatabase()
-        }
-    }
-
-    private suspend fun getNumberOfGamesFromDatabase(): Int {
-        return withContext(Dispatchers.IO) {
-            database.numberOfGames()
-        }
-    }
+//    private suspend fun getNumberOfGamesFromDatabase(): Int {
+//        return withContext(Dispatchers.IO) {
+//            database.numberOfGames()
+//        }
+//    }
 }

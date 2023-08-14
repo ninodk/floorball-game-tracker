@@ -12,7 +12,6 @@ import androidx.fragment.app.viewModels
 import androidx.navigation.Navigation
 import androidx.navigation.findNavController
 import com.example.floorball_game_tracker.R
-import com.example.floorball_game_tracker.database.FloorballDatabase
 import com.example.floorball_game_tracker.databinding.FragmentHomeBinding
 import timber.log.Timber
 
@@ -22,9 +21,9 @@ class HomeFragment : Fragment() {
     private val viewModel: GameOverviewViewModel by viewModels {
         // Get an instance of the appContext to setup the database
         val appContext = requireNotNull(this.activity).application
-        val database = FloorballDatabase.getInstance(appContext).databaseGameDao
+
         // use a factory to pass the database reference to the viewModel
-        GameOverviewViewModelFactory(database)
+        GameOverviewViewModelFactory(appContext)
     }
 
     override fun onAttach(context: Context) {
@@ -69,7 +68,7 @@ class HomeFragment : Fragment() {
 //            adapter.gameData = it
 //            adapter.notifyDataSetChanged()
             adapter.submitList(it)
-            viewModel.initializeLiveData()
+//            viewModel.initializeLiveData()
         }
 
         return binding.root
