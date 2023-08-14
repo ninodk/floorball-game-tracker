@@ -20,6 +20,5 @@ import com.example.floorball_game_tracker.screens.home.GameApiStatus
         GameApiStatus.DONE -> {
             visibility = View.GONE
         }
-        else -> false
     }
  }

@@ -11,6 +11,14 @@ interface DatabaseGameDao {
     @Insert
     suspend fun insert(game: DatabaseGame)
 
+    /**
+     * Upsert - wanneer we iets toevoegen met hetzelfde ID gaat het de game updaten/vervangen
+     *  vararg is vergelijkbaar met het uitpakken van een array
+     * insertAll(game1,game2,game3)
+     */
+    @Insert
+    suspend fun insertAll(vararg games: DatabaseGame)
+
     @Update
     suspend fun update(game: DatabaseGame)
 

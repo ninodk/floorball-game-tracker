@@ -16,7 +16,7 @@ interface GameApiService {
     @Headers("x-rapidapi-key: 0f6e07b444msh08b37169106220dp16a92ajsn61227b6a18b3")
 
     @GET("games/?id=1")
-    fun getGames(): Deferred<ApiGame>
+    fun getGames(): Deferred<ApiGameContainer>
 
     companion object {
         private const val BASE_URL = "https://api-hockey.p.rapidapi.com/"
