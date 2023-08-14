@@ -11,6 +11,7 @@ import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.navigation.Navigation
+import androidx.navigation.findNavController
 import com.example.floorball_game_tracker.R
 import com.example.floorball_game_tracker.database.FloorballDatabase
 import com.example.floorball_game_tracker.databinding.FragmentHomeBinding
@@ -60,7 +61,8 @@ class HomeFragment : Fragment() {
         val adapter = GameAdapter(
             GamesListener {
                 gameId ->
-                Toast.makeText(context, "$gameId", Toast.LENGTH_SHORT).show()
+                // navigate to GameFragment
+                view?.findNavController()?.navigate(HomeFragmentDirections.actionHomeFragmentToGameFragment(gameId))
             }
         )
         binding.gamesList?.adapter = adapter

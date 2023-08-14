@@ -49,11 +49,14 @@ class GameFragment : Fragment() {
         // Inflate the layout for this fragment
         binding = DataBindingUtil.inflate(inflater, R.layout.fragment_game, container, false)
 
+        val args = GameFragmentArgs.fromBundle(requireArguments())
+
         binding.apply {
             viewModel = this@GameFragment.viewModel
-            lifecycleOwner = this@GameFragment
-        }
+            lifecycleOwner = this@GameFragment.viewLifecycleOwner
 
+        }
+        viewModel.initializeGame(args.gameId)
         return binding.root
     }
 

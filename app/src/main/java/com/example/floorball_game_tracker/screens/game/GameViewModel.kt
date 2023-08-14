@@ -16,17 +16,15 @@ import kotlinx.coroutines.withContext
 import timber.log.Timber
 import kotlin.random.Random
 
-class GameViewModel(val database: DatabaseGameDao, application: Application) : AndroidViewModel(application) {
+class GameViewModel(val database: DatabaseGameDao, application: Application) :
+    AndroidViewModel(application) {
 
     companion object {
         // The game ends when the time is up
         private const val DONE = 0L
-
         // Number of milliseconds in a second
         private const val ONE_SECOND = 1000L
-
         private const val ONE_MINUTE = ONE_SECOND * 60
-
         // A game of Floorball is 60 minutes
         private const val COUNTDOWN_TIME = ONE_MINUTE * 60
     }
@@ -45,7 +43,9 @@ class GameViewModel(val database: DatabaseGameDao, application: Application) : A
     var home = 0
     var away = 0
 
-    private lateinit var games: List<DatabaseGame>
+    private val _selectedGame = MutableLiveData<DatabaseGame>()
+    val selectedGame: MutableLiveData<DatabaseGame>
+        get() = _selectedGame
 
     private val _homeTeam = MutableLiveData<String>()
     val homeTeam: LiveData<String>
@@ -88,47 +88,51 @@ class GameViewModel(val database: DatabaseGameDao, application: Application) : A
             override fun onTick(millisUntilFinished: Long) {
                 _currentTime.value = (millisUntilFinished / ONE_SECOND)
             }
+
             override fun onFinish() {
                 _currentTime.value = DONE
                 _gameEnded.value = true
                 _gameStarted.value = false
             }
         }
-        initializeGame()
+
     }
 
-    private fun initializeGame() {
-        _gameStarted.value = false
-        _gamePaused.value = false
-        _gameEnded.value = false
-        _scoreHome.value = 0
-        _scoreAway.value = 0
-        initializeTeams()
-    }
-
-    private fun initializeTeams() {
+    fun initializeGame(gameId: Long) {
         viewModelScope.launch {
-            games = getAllGamesFromDatabase()
-            var randomListNumber = Random.nextInt(games.size)
-            _homeTeam.value = games.get(randomListNumber).homeTeam
-            _awayTeam.value = games.get(randomListNumber).awayTeam
+            _gameStarted.value = false
+            _gamePaused.value = false
+            _gameEnded.value = false
+            _selectedGame.value = getCurrentGameFromDatabase(gameId)
+            _homeTeam.value = _selectedGame.value?.homeTeam
+            _awayTeam.value = _selectedGame.value?.awayTeam
+            _scoreHome.value = _selectedGame.value?.scoreHome?.toInt() ?: 0
+            _scoreAway.value = _selectedGame.value?.scoreAway?.toInt() ?: 0
+
         }
     }
 
     fun startGame() {
-        // TODO: Start Timer
         timer.start()
         _gameStarted.value = true
     }
 
     fun pauseGame() {
-        // TODO: timer pauze
         _gamePaused.value = true
         timer.cancel()
     }
 
     fun endGame() {
         timer.onFinish()
+        _selectedGame.value?.scoreHome = scoreHomeText.value.toString()
+        _selectedGame.value?.scoreAway = scoreAwayText.value.toString()
+        saveGame()
+    }
+
+    private fun saveGame() {
+        viewModelScope.launch {
+            selectedGame.value?.let { finishGameAndSaveToDatabase(it) }
+        }
     }
 
     fun goalHomeTeam() {
@@ -142,9 +146,15 @@ class GameViewModel(val database: DatabaseGameDao, application: Application) : A
     }
 
     // Suspend functions
-    private suspend fun getAllGamesFromDatabase(): List<DatabaseGame> {
+    private suspend fun getCurrentGameFromDatabase(currentGameId: Long): DatabaseGame? {
         return withContext(Dispatchers.IO) {
-            database.getAllGames()
+            database.get(currentGameId)
+        }
+    }
+
+    private suspend fun finishGameAndSaveToDatabase(game: DatabaseGame) {
+        return withContext(Dispatchers.IO) {
+            database.update(game)
         }
     }
 }

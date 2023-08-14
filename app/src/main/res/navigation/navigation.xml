@@ -15,6 +15,9 @@
         <action
             android:id="@+id/action_homeFragment_to_addGameFragment"
             app:destination="@id/addGameFragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_gameFragment"
+            app:destination="@id/gameFragment" />
     </fragment>
     <fragment
         android:id="@+id/gameFragment"
@@ -25,6 +28,9 @@
         <action
             android:id="@+id/action_gameFragment_to_aboutClubFragment"
             app:destination="@id/aboutClubFragment" />
+        <argument
+            android:name="gameId"
+            app:argType="long" />
     </fragment>
     <fragment
         android:id="@+id/aboutClubFragment"
@@ -45,7 +51,7 @@
         tools:layout="@layout/fragment_add_game"
         >
         <action
-            android:id="@+id/action_addGameFragment_to_gameFragment"
-            app:destination="@id/gameFragment" />
+            android:id="@+id/action_addGameFragment_to_homeFragment"
+            app:destination="@id/homeFragment" />
     </fragment>
 </navigation>

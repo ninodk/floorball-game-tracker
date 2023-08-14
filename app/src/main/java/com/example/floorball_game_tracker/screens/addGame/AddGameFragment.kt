@@ -41,7 +41,7 @@ class AddGameFragment : Fragment() {
             if (saveEvent) {
                 viewModel.saveGame(binding.inputHomeTeam.text.toString(), binding.inputAwayTeam.text.toString())
                 // navigate to GameFragment
-                view?.findNavController()?.navigate(AddGameFragmentDirections.actionAddGameFragmentToGameFragment())
+                view?.findNavController()?.navigate(AddGameFragmentDirections.actionAddGameFragmentToHomeFragment())
                 viewModel.saveEventDone()
             }
         }
