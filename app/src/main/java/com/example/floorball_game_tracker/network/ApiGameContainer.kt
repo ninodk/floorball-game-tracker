@@ -4,7 +4,7 @@ import com.example.floorball_game_tracker.database.games.DatabaseGame
 import com.squareup.moshi.Json
 
 data class ApiGameContainer(
-    val response: List<DatabaseGame>
+    val response: List<ApiGame>
 )
 data class ApiGame(
     var gameId: Long = 0L,
