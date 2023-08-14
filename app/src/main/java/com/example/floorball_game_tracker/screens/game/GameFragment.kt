@@ -16,10 +16,10 @@ import timber.log.Timber
 
 class GameFragment : Fragment() {
     private lateinit var binding: FragmentGameBinding
-    private val sharedViewModel: GameViewModel by activityViewModels {
+
+    private val viewModel: GameViewModel by activityViewModels {
         getGameViewModelFactory()
     }
-
     private fun getGameViewModelFactory(): GameViewModelFactory {
         // Get an instance of the appContext to setup the database
         val appContext = requireNotNull(this.activity).application
@@ -53,7 +53,7 @@ class GameFragment : Fragment() {
         binding = DataBindingUtil.inflate(inflater, R.layout.fragment_game, container, false)
 
         binding.apply {
-            viewModel = this@GameFragment.sharedViewModel
+            viewModel = this@GameFragment.viewModel
             lifecycleOwner = this@GameFragment
         }
 

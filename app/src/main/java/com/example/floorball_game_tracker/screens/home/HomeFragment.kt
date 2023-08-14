@@ -8,26 +8,26 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.activityViewModels
+import androidx.fragment.app.viewModels
 import androidx.navigation.Navigation
 import com.example.floorball_game_tracker.R
 import com.example.floorball_game_tracker.database.FloorballDatabase
 import com.example.floorball_game_tracker.databinding.FragmentHomeBinding
-import com.example.floorball_game_tracker.screens.game.GameViewModel
-import com.example.floorball_game_tracker.screens.game.GameViewModelFactory
 import timber.log.Timber
 
 class HomeFragment : Fragment() {
     private lateinit var binding: FragmentHomeBinding
-    private val sharedViewModel: GameViewModel by activityViewModels {
-        getGameViewModelFactory()
+
+    private val viewModel: GameOverviewViewModel by viewModels {
+        getGameOverviewViewModelFactory()
     }
-    private fun getGameViewModelFactory(): GameViewModelFactory {
+
+    private fun getGameOverviewViewModelFactory(): GameOverviewViewModelFactory {
         // Get an instance of the appContext to setup the database
         val appContext = requireNotNull(this.activity).application
         val database = FloorballDatabase.getInstance(appContext).databaseGameDao
         // use a factory to pass the database reference to the viewModel
-        return GameViewModelFactory(database, appContext)
+        return GameOverviewViewModelFactory(database)
     }
 
     override fun onAttach(context: Context) {
@@ -55,7 +55,7 @@ class HomeFragment : Fragment() {
         binding = DataBindingUtil.inflate(inflater, R.layout.fragment_home, container, false)
 
         binding.apply {
-            viewModel = this@HomeFragment.sharedViewModel
+            viewModel = this@HomeFragment.viewModel
 
             lifecycleOwner = this@HomeFragment.viewLifecycleOwner // GameFragment is ViewLifecycleOwner
 

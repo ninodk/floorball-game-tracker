@@ -28,4 +28,5 @@
     <string name="input_hint_away_team">Name Away Team</string>
     <string name="fab_add_a_game">Add a Game</string>
     <string name="games_title_text">Games (%d)</string>
+    <string name="game_item_vs_text">VS</string>
 </resources>

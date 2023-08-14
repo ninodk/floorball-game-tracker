@@ -16,18 +16,7 @@ import kotlinx.coroutines.withContext
 import timber.log.Timber
 import kotlin.random.Random
 
-class GameViewModel(val database: DatabaseGameDao, application: Application) :
-    AndroidViewModel(application) {
-
-//    private val teams = listOf(
-//        "Juventus Wizards",
-//        "Stimulo Spartans",
-//        "Atom Eagles",
-//        "TMD Aalst Black",
-//        "Fireballs Tielt",
-//        "RLH La Hulpe",
-//        "Tornado Brussels"
-//    )
+class GameViewModel(val database: DatabaseGameDao, application: Application) : AndroidViewModel(application) {
 
     companion object {
         // The game ends when the time is up
@@ -60,6 +49,7 @@ class GameViewModel(val database: DatabaseGameDao, application: Application) :
     private val _numberOfGames = MutableLiveData<Int>()
     val numberOfGames: LiveData<Int>
         get() = _numberOfGames
+
     val numberOfGamesText = Transformations.map(numberOfGames) { number ->
         number.toString()
     }
@@ -101,13 +91,10 @@ class GameViewModel(val database: DatabaseGameDao, application: Application) :
 
     init {
         Timber.i("init from gameViewModel is called")
-
         timer = object : CountDownTimer(COUNTDOWN_TIME, ONE_SECOND) {
-
             override fun onTick(millisUntilFinished: Long) {
                 _currentTime.value = (millisUntilFinished / ONE_SECOND)
             }
-
             override fun onFinish() {
                 _currentTime.value = DONE
                 _gameEnded.value = true

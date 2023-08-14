@@ -7,7 +7,7 @@
 
         <variable
             name="viewModel"
-            type="com.example.floorball_game_tracker.screens.game.GameViewModel" />
+            type="com.example.floorball_game_tracker.screens.home.GameOverviewViewModel" />
     </data>
 
     <androidx.coordinatorlayout.widget.CoordinatorLayout
@@ -27,15 +27,31 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="16dp"
                 android:layout_marginEnd="16dp"
-                android:text="@{@string/games_title_text(viewModel.numberOfGames)}"
-                tools:text="Games (0)"
+                android:text="@{@string/games_title_text(0)}"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintHorizontal_bias="0.0"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
                 app:layout_constraintVertical_bias="0.047"
-                app:layout_constraintVertical_chainStyle="packed" />
+                app:layout_constraintVertical_chainStyle="packed"
+                tools:text="Games (0)" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/gamesList"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="32dp"
+                android:layout_marginEnd="16dp"
+                android:layout_marginBottom="32dp"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0.0"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/gamesTitle_text"
+                app:layout_constraintVertical_bias="0.0" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -47,5 +63,6 @@
             android:layout_margin="16dp"
             android:contentDescription="@string/fab_add_a_game"
             app:srcCompat="@drawable/ic_baseline_add_24" />
+
     </androidx.coordinatorlayout.widget.CoordinatorLayout>
 </layout>
