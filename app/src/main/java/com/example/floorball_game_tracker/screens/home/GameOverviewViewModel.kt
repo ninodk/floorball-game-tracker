@@ -13,16 +13,18 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import timber.log.Timber
 
+enum class GameApiStatus { LOADING, ERROR, DONE }
+
 class GameOverviewViewModel(val database: DatabaseGameDao) : ViewModel() {
-    private val _gameFromApi = MutableLiveData<DatabaseGame?>()
-    val gameFromApi: LiveData<DatabaseGame?>
-        get() = _gameFromApi
+    val games = database.getAllGamesAsLiveData()
 
-    val games1 = database.getAllGamesAsLiveData()
+    private val _gamesFromAPI = MutableLiveData<List<DatabaseGame>>()
+    val gamesFromAPI: LiveData<List<DatabaseGame>>
+        get() = _gamesFromAPI
 
-    private val _games = MutableLiveData<List<DatabaseGame>>()
-    val games: LiveData<List<DatabaseGame>>
-        get() = _games
+    private val _status = MutableLiveData<GameApiStatus>()
+    val status: LiveData<GameApiStatus>
+        get() = _status
 
     private val _numberOfGames = MutableLiveData<Int>()
     val numberOfGames: LiveData<Int>
@@ -36,8 +38,8 @@ class GameOverviewViewModel(val database: DatabaseGameDao) : ViewModel() {
         /**
          * Hier mogen geen suspend functies aangeroepen worden
          */
-        getGameFromApi()
-        // initializeLiveData()
+        //getGameFromApi()
+        initializeLiveData()
     }
 
     private fun getGameFromApi() {
@@ -45,12 +47,15 @@ class GameOverviewViewModel(val database: DatabaseGameDao) : ViewModel() {
             var getGamesDeferred = GameApiService.INSTANCE.getGames()
 
             try {
+                _status.value = GameApiStatus.LOADING
                 var result = getGamesDeferred.await()
+                _status.value = GameApiStatus.DONE
                 Timber.i("${result.response[0]}")
-                _games.value = listOf(result.response[0])
+                _gamesFromAPI.value = listOf(result.response[0])
 
             } catch (e: Exception) {
-                _games.value = listOf()
+                _status.value = GameApiStatus.ERROR
+                _gamesFromAPI.value = listOf()
             }
         }
     }

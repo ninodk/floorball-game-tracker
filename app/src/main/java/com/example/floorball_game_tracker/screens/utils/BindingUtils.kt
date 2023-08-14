@@ -1,0 +1,25 @@
+package com.example.floorball_game_tracker.screens.utils
+
+import android.view.View
+import android.widget.ImageView
+import androidx.databinding.BindingAdapter
+import com.example.floorball_game_tracker.R
+import com.example.floorball_game_tracker.screens.home.GameApiStatus
+
+@BindingAdapter("gameApiStatus")
+ fun ImageView.bindStatus(status: GameApiStatus){
+    when(status) {
+        GameApiStatus.LOADING -> {
+            visibility = View.VISIBLE
+            setImageResource(R.drawable.loading_animation)
+        }
+        GameApiStatus.ERROR -> {
+            visibility = View.VISIBLE
+            setImageResource(R.drawable.ic_connection_error)
+        }
+        GameApiStatus.DONE -> {
+            visibility = View.GONE
+        }
+        else -> false
+    }
+ }
