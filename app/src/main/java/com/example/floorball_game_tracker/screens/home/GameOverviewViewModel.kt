@@ -21,7 +21,11 @@ class GameOverviewViewModel(val database: DatabaseGameDao) : ViewModel() {
         number.toString()
     }
 
-    fun getNumberOfGames() {
+    init {
+        initializeLiveData()
+    }
+
+    fun initializeLiveData() {
         viewModelScope.launch {
             _numberOfGames.value = getNumberOfGamesFromDatabase()
         }

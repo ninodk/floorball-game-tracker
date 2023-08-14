@@ -63,6 +63,7 @@ class HomeFragment : Fragment() {
 //            adapter.gameData = it
 //            adapter.notifyDataSetChanged()
             adapter.submitList(it)
+            viewModel.initializeLiveData()
         }
 
         return binding.root
