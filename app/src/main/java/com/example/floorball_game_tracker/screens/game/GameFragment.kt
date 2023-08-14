@@ -18,14 +18,11 @@ class GameFragment : Fragment() {
     private lateinit var binding: FragmentGameBinding
 
     private val viewModel: GameViewModel by activityViewModels {
-        getGameViewModelFactory()
-    }
-    private fun getGameViewModelFactory(): GameViewModelFactory {
         // Get an instance of the appContext to setup the database
         val appContext = requireNotNull(this.activity).application
         val database = FloorballDatabase.getInstance(appContext).databaseGameDao
         // use a factory to pass the database reference to the viewModel
-        return GameViewModelFactory(database, appContext)
+        GameViewModelFactory(database, appContext)
     }
 
     override fun onAttach(context: Context) {
