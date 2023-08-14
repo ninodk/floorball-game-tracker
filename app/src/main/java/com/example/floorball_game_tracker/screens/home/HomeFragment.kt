@@ -56,10 +56,15 @@ class HomeFragment : Fragment() {
 
         binding.apply {
             viewModel = this@HomeFragment.viewModel
-
             lifecycleOwner = this@HomeFragment.viewLifecycleOwner // GameFragment is ViewLifecycleOwner
-
             newGameFab?.setOnClickListener(Navigation.createNavigateOnClickListener(R.id.addGameFragment))
+        }
+        val adapter = GameAdapter(viewModel.games.value ?: listOf()) // als er een waarde inzit geven we die mee, anders een lege lijst
+
+        binding.gamesList?.adapter = adapter
+        viewModel.games.observe(viewLifecycleOwner) {
+            adapter.gameData = it
+            adapter.notifyDataSetChanged()
         }
 
         return binding.root

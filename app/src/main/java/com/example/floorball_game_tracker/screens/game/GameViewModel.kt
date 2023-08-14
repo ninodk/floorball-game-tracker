@@ -46,13 +46,6 @@ class GameViewModel(val database: DatabaseGameDao, application: Application) : A
     var away = 0
 
     private lateinit var games: List<DatabaseGame>
-    private val _numberOfGames = MutableLiveData<Int>()
-    val numberOfGames: LiveData<Int>
-        get() = _numberOfGames
-
-    val numberOfGamesText = Transformations.map(numberOfGames) { number ->
-        number.toString()
-    }
 
     private val _homeTeam = MutableLiveData<String>()
     val homeTeam: LiveData<String>
@@ -101,7 +94,6 @@ class GameViewModel(val database: DatabaseGameDao, application: Application) : A
                 _gameStarted.value = false
             }
         }
-        getNumberOfGames()
         initializeGame()
     }
 
@@ -120,12 +112,6 @@ class GameViewModel(val database: DatabaseGameDao, application: Application) : A
             var randomListNumber = Random.nextInt(games.size)
             _homeTeam.value = games.get(randomListNumber).homeTeam
             _awayTeam.value = games.get(randomListNumber).awayTeam
-        }
-    }
-
-    private fun getNumberOfGames() {
-        viewModelScope.launch {
-            _numberOfGames.value = getNumberOfGamesFromDatabase()
         }
     }
 
@@ -159,12 +145,6 @@ class GameViewModel(val database: DatabaseGameDao, application: Application) : A
     private suspend fun getAllGamesFromDatabase(): List<DatabaseGame> {
         return withContext(Dispatchers.IO) {
             database.getAllGames()
-        }
-    }
-
-    private suspend fun getNumberOfGamesFromDatabase(): Int {
-        return withContext(Dispatchers.IO) {
-            database.numberOfGames()
         }
     }
 }
