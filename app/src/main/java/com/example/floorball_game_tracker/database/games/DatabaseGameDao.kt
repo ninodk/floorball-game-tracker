@@ -44,6 +44,9 @@ interface DatabaseGameDao {
     @Query("SELECT * FROM floorball_game_table ORDER BY game_id DESC")
     fun getAllGamesAsLiveData(): LiveData<List<DatabaseGame>>
 
+    @Query("SELECT * FROM floorball_game_table ORDER BY game_id DESC LIMIT 1")
+    suspend fun getLastGame(): DatabaseGame?
+
     @Query("SELECT COUNT(*) FROM floorball_game_table")
     suspend fun numberOfGames(): Int
 }
