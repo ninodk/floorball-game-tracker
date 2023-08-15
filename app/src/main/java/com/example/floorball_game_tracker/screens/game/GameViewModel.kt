@@ -9,15 +9,12 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Transformations
 import androidx.lifecycle.viewModelScope
 import com.example.floorball_game_tracker.database.FloorballDatabase
-import com.example.floorball_game_tracker.database.games.DatabaseGame
-import com.example.floorball_game_tracker.database.games.DatabaseGameDao
+import com.example.floorball_game_tracker.domain.Game
 import com.example.floorball_game_tracker.repository.GameRepository
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import timber.log.Timber
 
-class GameViewModel(application: Application) :
+class GameViewModel(game: Game, application: Application) :
     AndroidViewModel(application) {
 
     private val database = FloorballDatabase.getInstance(application.applicationContext)
@@ -47,8 +44,8 @@ class GameViewModel(application: Application) :
     var home = 0
     var away = 0
 
-    private val _selectedGame = MutableLiveData<DatabaseGame>()
-    val selectedGame: MutableLiveData<DatabaseGame>
+    private val _selectedGame = MutableLiveData<Game>()
+    val selectedGame: LiveData<Game>
         get() = _selectedGame
 
     private val _homeTeam = MutableLiveData<String>()
@@ -87,6 +84,7 @@ class GameViewModel(application: Application) :
         get() = _gamePaused
 
     init {
+        _selectedGame.value = game
         Timber.i("init from gameViewModel is called")
         timer = object : CountDownTimer(COUNTDOWN_TIME, ONE_SECOND) {
             override fun onTick(millisUntilFinished: Long) {
@@ -99,19 +97,13 @@ class GameViewModel(application: Application) :
                 _gameStarted.value = false
             }
         }
+        initializeGame()
     }
 
-    fun initializeGame(gameId: Long) {
-        viewModelScope.launch {
-            _gameStarted.value = false
-            _gamePaused.value = false
-            _gameEnded.value = false
-            _selectedGame.value = repository.getCurrentGameFromDatabase(gameId)
-            _homeTeam.value = _selectedGame.value?.homeTeam
-            _awayTeam.value = _selectedGame.value?.awayTeam
-            _scoreHome.value = _selectedGame.value?.scoreHome?.toInt() ?: 0
-            _scoreAway.value = _selectedGame.value?.scoreAway?.toInt() ?: 0
-        }
+    private fun initializeGame() {
+        _gameStarted.value = false
+        _gamePaused.value = false
+        _gameEnded.value = false
     }
 
     fun startGame() {
@@ -133,7 +125,7 @@ class GameViewModel(application: Application) :
 
     private fun saveGame() {
         viewModelScope.launch {
-            selectedGame.value?.let { repository.finishGameAndSaveToDatabase(it) }
+            _selectedGame.value?.let { repository.finishGameAndSaveToDatabase(it) }
         }
     }
 

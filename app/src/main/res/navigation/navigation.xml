@@ -29,8 +29,8 @@
             android:id="@+id/action_gameFragment_to_aboutClubFragment"
             app:destination="@id/aboutClubFragment" />
         <argument
-            android:name="gameId"
-            app:argType="long" />
+            android:name="selectedGame"
+            app:argType="com.example.floorball_game_tracker.domain.Game" />
     </fragment>
     <fragment
         android:id="@+id/aboutClubFragment"

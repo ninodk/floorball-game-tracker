@@ -62,6 +62,6 @@ class GameDiffCallback : DiffUtil.ItemCallback<Game>() {
         return oldGame == newGame // werkt perfect aangezien het een data klasse is
     }
 }
-class GamesListener(val clickListener: (gameId: Long) -> Unit) {
-    fun onClick(game: Game) = clickListener(game.gameId)
+class GamesListener(val clickListener: (game: Game) -> Unit) {
+    fun onClick(game: Game) = clickListener(game)
 }
