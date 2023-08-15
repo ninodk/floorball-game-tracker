@@ -9,7 +9,6 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.navigation.findNavController
 import com.example.floorball_game_tracker.R
-import com.example.floorball_game_tracker.database.FloorballDatabase
 import com.example.floorball_game_tracker.databinding.FragmentAddGameBinding
 
 class AddGameFragment : Fragment() {
@@ -18,10 +17,10 @@ class AddGameFragment : Fragment() {
     private val viewModel: AddGameViewModel by viewModels {
         // Get instance of the appContext to setup the database
         val appContext = requireNotNull(this.activity).application
-        val database = FloorballDatabase.getInstance(appContext).databaseGameDao
+        // val database = FloorballDatabase.getInstance(appContext).databaseGameDao
 
         // Use a factory to pass the database reference and the application context to the viewModel
-        AddGameViewModelFactory(database, appContext)
+        AddGameViewModelFactory(appContext)
     }
 
     override fun onCreateView(

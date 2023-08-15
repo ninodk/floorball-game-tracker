@@ -5,6 +5,7 @@ import androidx.lifecycle.Transformations
 import com.example.floorball_game_tracker.database.FloorballDatabase
 import com.example.floorball_game_tracker.database.games.asDomainModel
 import com.example.floorball_game_tracker.domain.Game
+import com.example.floorball_game_tracker.domain.asDatabaseModel
 import com.example.floorball_game_tracker.network.GameApiService
 import com.example.floorball_game_tracker.network.asDatabaseModel
 import kotlinx.coroutines.Dispatchers
@@ -28,6 +29,11 @@ class GameRepository(private val database: FloorballDatabase) {
             // * - kotlin spread operator, spreads de array in verschillende velden
             // converteerd een lijst van games naar het vararg type
             database.databaseGameDao.insertAll(*games.asDatabaseModel())
+        }
+    }
+    suspend fun saveGameToDatabase(game: Game) {
+        withContext(Dispatchers.IO) {
+            database.databaseGameDao.insert(game.asDatabaseModel())
         }
     }
 }

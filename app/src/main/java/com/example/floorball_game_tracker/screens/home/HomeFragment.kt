@@ -21,7 +21,6 @@ class HomeFragment : Fragment() {
     private val viewModel: GameOverviewViewModel by viewModels {
         // Get an instance of the appContext to setup the database
         val appContext = requireNotNull(this.activity).application
-
         // use a factory to pass the database reference to the viewModel
         GameOverviewViewModelFactory(appContext)
     }

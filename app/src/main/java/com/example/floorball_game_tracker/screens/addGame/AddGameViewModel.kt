@@ -5,14 +5,15 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
-import com.example.floorball_game_tracker.database.games.DatabaseGame
-import com.example.floorball_game_tracker.database.games.DatabaseGameDao
-import kotlinx.coroutines.Dispatchers
+import com.example.floorball_game_tracker.database.FloorballDatabase
+import com.example.floorball_game_tracker.domain.Game
+import com.example.floorball_game_tracker.repository.GameRepository
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 
-class AddGameViewModel(val database: DatabaseGameDao, application: Application) :
-    AndroidViewModel(application) {
+class AddGameViewModel(application: Application) : AndroidViewModel(application) {
+
+    private val database = FloorballDatabase.getInstance(application.applicationContext)
+    private val gameRepository = GameRepository(database)
 
     private val _saveEvent = MutableLiveData<Boolean>()
     val saveEvent: LiveData<Boolean>
@@ -32,18 +33,8 @@ class AddGameViewModel(val database: DatabaseGameDao, application: Application) 
 
     fun saveGame(homeTeam: String, awayTeam: String) {
         viewModelScope.launch {
-            val game = DatabaseGame()
-            game.homeTeam = homeTeam
-            game.awayTeam = awayTeam
-            game.scoreHome = "0"
-            game.scoreAway = "0"
-            saveGameToDatabase(game)
-        }
-    }
-
-    private suspend fun saveGameToDatabase(game: DatabaseGame) {
-        return withContext(Dispatchers.IO) {
-            database.insert(game)
+            val game = Game(0L, homeTeam, awayTeam, "1", "2")
+            gameRepository.saveGameToDatabase(game)
         }
     }
 }
