@@ -6,14 +6,14 @@ data class Game(
     val gameId: Long,
     val homeTeam: String,
     val awayTeam: String,
-    val homeScore: String,
-    val awayScore: String
+    val scoreHome: String,
+    val scoreAway: String
 )
 fun Game.asDatabaseModel(): DatabaseGame {
     return DatabaseGame(
         homeTeam = homeTeam,
         awayTeam = awayTeam,
-        scoreHome = homeScore,
-        scoreAway = awayScore
+        scoreHome = scoreHome,
+        scoreAway = scoreAway
     )
 }

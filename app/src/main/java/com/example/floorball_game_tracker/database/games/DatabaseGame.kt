@@ -31,8 +31,8 @@ fun List<DatabaseGame>.asDomainModel(): List<Game> {
             gameId = it.gameId,
             homeTeam = it.homeTeam,
             awayTeam = it.awayTeam,
-            homeScore = it.scoreHome,
-            awayScore = it.scoreAway
+            scoreHome = it.scoreHome,
+            scoreAway = it.scoreAway
         )
     }
 }
