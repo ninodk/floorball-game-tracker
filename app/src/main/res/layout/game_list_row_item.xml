@@ -18,8 +18,7 @@
         android:id="@+id/constraint_game_row_item"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:onClick="@{() -> clickListener.onClick(game)}"
-        >
+        android:onClick="@{() -> clickListener.onClick(game)}">
 
         <ImageView
             android:id="@+id/game_item_away_image"
@@ -29,6 +28,7 @@
             android:layout_marginTop="16dp"
             android:layout_marginEnd="16dp"
             android:layout_marginBottom="16dp"
+            app:imageUrl="@{game.awayTeamLogo}"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toStartOf="@+id/game_item_away_text"
             app:layout_constraintHorizontal_bias="0.5"
@@ -58,6 +58,7 @@
             android:layout_marginStart="16dp"
             android:layout_marginTop="16dp"
             android:layout_marginBottom="16dp"
+            app:imageUrl="@{game.homeTeamLogo}"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toStartOf="@+id/game_item_home_text"
             app:layout_constraintHorizontal_bias="0.5"
