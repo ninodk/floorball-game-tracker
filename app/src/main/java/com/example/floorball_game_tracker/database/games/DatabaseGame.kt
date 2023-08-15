@@ -9,19 +9,25 @@ import com.example.floorball_game_tracker.domain.Game
 data class DatabaseGame(
     @PrimaryKey(autoGenerate = true)
     @ColumnInfo(name = "game_id")
-    var gameId: Long = 0L,
+    var gameId: Long,
 
     @ColumnInfo(name = "homeTeam")
-    var homeTeam: String = "",
+    var homeTeam: String,
+
+    @ColumnInfo(name = "homeTeamLogo")
+    var homeTeamLogo: String,
 
     @ColumnInfo(name = "awayTeam")
-    var awayTeam: String = "",
+    var awayTeam: String,
+
+    @ColumnInfo(name = "awayTeamLogo")
+    var awayTeamLogo: String,
 
     @ColumnInfo(name = "scoreHome")
-    var scoreHome: String = "",
+    var scoreHome: Int,
 
     @ColumnInfo(name = "scoreAway")
-    var scoreAway: String = "",
+    var scoreAway: Int,
 
 )
 // extensie functie
@@ -30,7 +36,9 @@ fun List<DatabaseGame>.asDomainModel(): List<Game> {
         Game(
             gameId = it.gameId,
             homeTeam = it.homeTeam,
+            homeTeamLogo = it.homeTeamLogo,
             awayTeam = it.awayTeam,
+            awayTeamLogo = it.awayTeamLogo,
             scoreHome = it.scoreHome,
             scoreAway = it.scoreAway
         )

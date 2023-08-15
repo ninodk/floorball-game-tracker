@@ -8,15 +8,20 @@ import kotlinx.android.parcel.Parcelize
 data class Game(
     val gameId: Long,
     val homeTeam: String,
+    val homeTeamLogo: String,
     val awayTeam: String,
-    var scoreHome: String,
-    var scoreAway: String
+    val awayTeamLogo: String,
+    var scoreHome: Int,
+    var scoreAway: Int
 ) : Parcelable
 
 fun Game.asDatabaseModel(): DatabaseGame {
     return DatabaseGame(
+        gameId = gameId,
         homeTeam = homeTeam,
+        homeTeamLogo = homeTeamLogo,
         awayTeam = awayTeam,
+        awayTeamLogo = awayTeamLogo,
         scoreHome = scoreHome,
         scoreAway = scoreAway
     )

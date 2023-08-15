@@ -7,7 +7,7 @@ import androidx.room.RoomDatabase
 import com.example.floorball_game_tracker.database.games.DatabaseGame
 import com.example.floorball_game_tracker.database.games.DatabaseGameDao
 
-@Database(entities = [DatabaseGame::class], version = 1, exportSchema = false)
+@Database(entities = [DatabaseGame::class], version = 2, exportSchema = false)
 abstract class FloorballDatabase : RoomDatabase() {
     abstract val databaseGameDao: DatabaseGameDao
 

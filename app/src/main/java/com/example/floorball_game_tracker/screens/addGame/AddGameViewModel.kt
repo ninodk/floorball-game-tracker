@@ -33,7 +33,7 @@ class AddGameViewModel(application: Application) : AndroidViewModel(application)
 
     fun saveGame(homeTeam: String, awayTeam: String) {
         viewModelScope.launch {
-            val game = Game(0L, homeTeam, awayTeam, "1", "2")
+            val game = Game(0L, homeTeam, "", awayTeam, "", 1, 2)
             gameRepository.saveGameToDatabase(game)
         }
     }

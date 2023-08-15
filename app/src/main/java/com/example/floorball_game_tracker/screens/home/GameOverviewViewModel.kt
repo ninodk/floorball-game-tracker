@@ -21,8 +21,8 @@ class GameOverviewViewModel(application: Application) : ViewModel() {
     val status: LiveData<GameApiStatus>
         get() = _status
 
-    private val _navigateSelectedGame = MutableLiveData<Game?>()
-    val navigateSelectedGame: LiveData<Game?>
+    private val _navigateSelectedGame = MutableLiveData<Game>()
+    val navigateSelectedGame: LiveData<Game>
         get() = _navigateSelectedGame
 
     init {
