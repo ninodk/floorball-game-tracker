@@ -3,9 +3,9 @@ package com.example.floorball_game_tracker.database.games
 import androidx.lifecycle.LiveData
 import androidx.room.Dao
 import androidx.room.Insert
+import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Update
-
 @Dao
 interface DatabaseGameDao {
     @Insert
@@ -16,7 +16,7 @@ interface DatabaseGameDao {
      *  vararg is vergelijkbaar met het uitpakken van een array
      * insertAll(game1,game2,game3)
      */
-    @Insert
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAll(vararg games: DatabaseGame)
 
     @Update
