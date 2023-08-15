@@ -18,23 +18,19 @@
         android:id="@+id/constraint_game_row_item"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_margin="8dp"
+        android:background="#F1F1F1"
         android:onClick="@{() -> clickListener.onClick(game)}">
 
         <ImageView
             android:id="@+id/game_item_away_image"
-            android:layout_width="64dp"
-            android:layout_height="64dp"
-            android:layout_marginStart="16dp"
+            android:layout_width="84dp"
+            android:layout_height="84dp"
             android:layout_marginTop="16dp"
-            android:layout_marginEnd="16dp"
-            android:layout_marginBottom="16dp"
+            android:layout_marginEnd="24dp"
             app:imageUrl="@{game.awayTeamLogo}"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toStartOf="@+id/game_item_away_text"
-            app:layout_constraintHorizontal_bias="0.5"
-            app:layout_constraintStart_toEndOf="@+id/game_item_vs_text"
+            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.0"
             app:srcCompat="@drawable/ic_launcher_background" />
 
         <TextView
@@ -44,56 +40,62 @@
             android:layout_marginTop="16dp"
             android:layout_marginEnd="16dp"
             android:layout_marginBottom="16dp"
+            android:textSize="18sp"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.5"
-            app:layout_constraintStart_toEndOf="@+id/game_item_away_image"
-            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintEnd_toEndOf="@+id/game_item_away_image"
+            app:layout_constraintHorizontal_bias="0.88"
+            app:layout_constraintStart_toStartOf="@+id/game_item_away_image"
+            app:layout_constraintTop_toBottomOf="@+id/game_item_away_image"
+            app:layout_constraintVertical_bias="0.0"
             tools:text="AWAY" />
 
         <ImageView
             android:id="@+id/game_item_home_image"
-            android:layout_width="64dp"
-            android:layout_height="64dp"
-            android:layout_marginStart="16dp"
+            android:layout_width="84dp"
+            android:layout_height="84dp"
+            android:layout_marginStart="24dp"
             android:layout_marginTop="16dp"
-            android:layout_marginBottom="16dp"
             app:imageUrl="@{game.homeTeamLogo}"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toStartOf="@+id/game_item_home_text"
-            app:layout_constraintHorizontal_bias="0.5"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.0"
             app:srcCompat="@drawable/ic_launcher_background" />
-
-        <TextView
-            android:id="@+id/game_item_vs_text"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:layout_marginBottom="16dp"
-            android:text="@string/game_item_vs_text"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toStartOf="@+id/game_item_away_image"
-            app:layout_constraintHorizontal_bias="0.5"
-            app:layout_constraintStart_toEndOf="@+id/game_item_home_text"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.50" />
 
         <TextView
             android:id="@+id/game_item_home_text"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
             android:layout_marginTop="16dp"
-            android:layout_marginEnd="16dp"
             android:layout_marginBottom="16dp"
+            android:textSize="18sp"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toStartOf="@+id/game_item_vs_text"
-            app:layout_constraintHorizontal_bias="0.5"
-            app:layout_constraintStart_toEndOf="@+id/game_item_home_image"
-            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintEnd_toEndOf="@+id/game_item_home_image"
+            app:layout_constraintStart_toStartOf="@+id/game_item_home_image"
+            app:layout_constraintTop_toBottomOf="@+id/game_item_home_image"
+            app:layout_constraintVertical_bias="0.0"
             tools:text="HOME" />
+
+        <TextView
+            android:id="@+id/game_list_home_score_text"
+            style="@style/scoreboard_style"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:text="@{@string/score_home_text(game.scoreHome)}"
+            app:layout_constraintBottom_toBottomOf="@+id/game_item_home_image"
+            app:layout_constraintStart_toEndOf="@+id/game_item_home_image"
+            app:layout_constraintTop_toTopOf="@+id/game_item_home_image"
+            tools:text="0" />
+
+        <TextView
+            android:id="@+id/game_list_away_score_text"
+            style="@style/scoreboard_style"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="16dp"
+            android:text="@{@string/score_away_text(game.scoreAway)}"
+            app:layout_constraintBottom_toBottomOf="@+id/game_item_away_image"
+            app:layout_constraintEnd_toStartOf="@+id/game_item_away_image"
+            app:layout_constraintTop_toTopOf="@+id/game_item_away_image"
+            tools:text="0" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

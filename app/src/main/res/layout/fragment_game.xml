@@ -18,13 +18,14 @@
 
         <TextView
             android:id="@+id/homeTitle_txt"
-            style="@style/scoreboard_style"
+            style="@style/h2_text_style"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
             android:layout_marginTop="16dp"
             android:text="@string/home_team_text"
             android:textAlignment="center"
+            android:textAllCaps="true"
             app:layout_constraintBottom_toTopOf="@+id/homeTeam_image"
             app:layout_constraintEnd_toEndOf="@+id/homeTeam_image"
             app:layout_constraintStart_toStartOf="parent"
@@ -54,7 +55,7 @@
             android:fontFamily="@font/poppins"
             android:text="@{viewModel.selectedGame.homeTeam}"
             android:textAlignment="center"
-            android:textSize="16sp"
+            android:textSize="18sp"
             app:layout_constraintBottom_toTopOf="@+id/scoreHome_txt"
             app:layout_constraintEnd_toEndOf="@+id/homeTeam_image"
             app:layout_constraintStart_toStartOf="parent"
@@ -105,7 +106,7 @@
 
         <TextView
             android:id="@+id/awayTitle_txt"
-            style="@style/text_style"
+            style="@style/h2_text_style"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
