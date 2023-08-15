@@ -17,11 +17,12 @@ data class DatabaseGame(
     @ColumnInfo(name = "awayTeam")
     var awayTeam: String = "",
 
+    @ColumnInfo(name = "scoreHome")
+    var scoreHome: String = "",
+
     @ColumnInfo(name = "scoreAway")
     var scoreAway: String = "",
 
-    @ColumnInfo(name = "scoreHome")
-    var scoreHome: String = ""
 )
 // extensie functie
 fun List<DatabaseGame>.asDomainModel(): List<Game> {
