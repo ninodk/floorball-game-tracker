@@ -35,7 +35,7 @@ class ViewHolder(val binding: GameListRowItemBinding) : RecyclerView.ViewHolder(
     fun bind(clickListener: GamesListener, gameItem: Game) {
         binding.gameItemHomeText.text = gameItem.homeTeam
         binding.gameItemAwayText.text = gameItem.awayTeam
-        //binding.gameItemHomeImage.setImageResource(gameItem.homeTeamLogo)
+        // binding.gameItemHomeImage.setImageResource(gameItem.homeTeamLogo)
         //  Ter voorbeeld
         binding.gameItemHomeImage.setImageResource(R.drawable.ic_baseline_house_24)
         binding.gameItemAwayImage.setImageResource(R.drawable.ic_baseline_open_in_new_24)

@@ -20,7 +20,7 @@ class HomeFragment : Fragment() {
 
     private val viewModel: GameOverviewViewModel by viewModels {
         // Get an instance of the appContext to setup the database
-        val appContext = requireNotNull(this.activity).application
+        val appContext = requireActivity().application
         // use a factory to pass the database reference to the viewModel
         GameOverviewViewModelFactory(appContext)
     }
@@ -44,7 +44,7 @@ class HomeFragment : Fragment() {
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View? {
+    ): View {
         Timber.i("onCreateView")
         // Inflate the layout for this fragment
         binding = DataBindingUtil.inflate(inflater, R.layout.fragment_home, container, false)

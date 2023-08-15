@@ -43,7 +43,7 @@ class FloorballDatabaseTest {
     @Test
     @Throws(Exception::class)
     fun insertAndGetGame() = runBlocking {
-        val game = Game(0L,"Juventus Floorball Club", "TMD Aalst", "7", "0")
+        val game = Game(0L, "Juventus Floorball Club", "TMD Aalst", "7", "0")
         databaseGameDao.insert(game.asDatabaseModel())
         val lastGame = databaseGameDao.getLastGame()
         Assert.assertEquals(lastGame?.homeTeam, "Juventus Floorball Club")
@@ -54,12 +54,10 @@ class FloorballDatabaseTest {
     @Test
     @Throws(Exception::class)
     fun alterHomeScore() = runBlocking {
-        var game = Game(0L,"Juventus Floorball Club", "TMD Aalst", "7", "0")
+        var game = Game(0L, "Juventus Floorball Club", "TMD Aalst", "7", "0")
         databaseGameDao.insert(game.asDatabaseModel())
         game!!.scoreHome = "10"
         databaseGameDao.update(game!!.asDatabaseModel())
         Assert.assertEquals(game?.scoreHome, "10")
-
-
     }
 }

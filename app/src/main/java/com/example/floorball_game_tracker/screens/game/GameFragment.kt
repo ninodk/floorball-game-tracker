@@ -8,21 +8,13 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.activityViewModels
+import androidx.lifecycle.ViewModelProvider
 import com.example.floorball_game_tracker.R
 import com.example.floorball_game_tracker.databinding.FragmentGameBinding
 import timber.log.Timber
 
 class GameFragment : Fragment() {
     private lateinit var binding: FragmentGameBinding
-
-    private val viewModel: GameViewModel by activityViewModels {
-        // Get an instance of the appContext to setup the database
-        val appContext = requireNotNull(this.activity).application
-        val selectedGame = GameFragmentArgs.fromBundle(requireArguments()).selectedGame
-        // use a factory to pass the database reference to the viewModel
-        GameViewModelFactory(selectedGame, appContext)
-    }
 
     override fun onAttach(context: Context) {
         super.onAttach(context)
@@ -43,18 +35,17 @@ class GameFragment : Fragment() {
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View? {
+    ): View {
         Timber.i("onCreateView")
         // Inflate the layout for this fragment
         binding = DataBindingUtil.inflate(inflater, R.layout.fragment_game, container, false)
+        // Get an instance of the appContext to setup the database
+        val appContext = requireActivity().application
+        val selectedGame = GameFragmentArgs.fromBundle(requireArguments()).selectedGame
+        val viewModelFactory = GameViewModelFactory(selectedGame, appContext)
+        binding.viewModel = ViewModelProvider(this, viewModelFactory)[GameViewModel::class.java]
+        binding.lifecycleOwner = this
 
-        // val args = GameFragmentArgs.fromBundle(requireArguments())
-
-        binding.apply {
-            viewModel = this@GameFragment.viewModel
-            lifecycleOwner = this@GameFragment.viewLifecycleOwner
-        }
-//        viewModel.initializeGame(args)
         return binding.root
     }
 

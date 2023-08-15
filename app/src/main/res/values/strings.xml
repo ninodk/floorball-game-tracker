@@ -29,4 +29,5 @@
     <string name="fab_add_a_game">Add a Game</string>
     <string name="games_title_text">Games (%d)</string>
     <string name="game_item_vs_text">VS</string>
+    <string name="api_status_content_text">This is an image that describes the status of a network connection</string>
 </resources>

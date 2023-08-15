@@ -95,7 +95,6 @@ class GameViewModel(game: Game, application: Application) :
                 _currentTime.value = DONE
                 _gameEnded.value = true
                 _gameStarted.value = false
-
             }
         }
         initializeGame()
@@ -133,7 +132,6 @@ class GameViewModel(game: Game, application: Application) :
     fun goalHomeTeam() {
         home++
         _scoreHome.value = home
-
     }
 
     fun goalAwayTeam() {

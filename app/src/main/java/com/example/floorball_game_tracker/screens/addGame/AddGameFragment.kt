@@ -18,9 +18,7 @@ class AddGameFragment : Fragment() {
 
     private val viewModel: AddGameViewModel by viewModels {
         // Get instance of the appContext to setup the database
-        val appContext = requireNotNull(this.activity).application
-        // val database = FloorballDatabase.getInstance(appContext).databaseGameDao
-
+        val appContext = requireActivity().application
         // Use a factory to pass the database reference and the application context to the viewModel
         AddGameViewModelFactory(appContext)
     }
@@ -30,7 +28,6 @@ class AddGameFragment : Fragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-
         binding = DataBindingUtil.inflate(inflater, R.layout.fragment_add_game, container, false)
 
         binding.apply {
