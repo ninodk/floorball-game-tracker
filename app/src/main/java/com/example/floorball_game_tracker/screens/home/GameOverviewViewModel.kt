@@ -8,9 +8,8 @@ import androidx.lifecycle.viewModelScope
 import com.example.floorball_game_tracker.database.FloorballDatabase
 import com.example.floorball_game_tracker.domain.Game
 import com.example.floorball_game_tracker.repository.GameRepository
+import com.example.floorball_game_tracker.screens.utils.GameApiStatus
 import kotlinx.coroutines.launch
-
-enum class GameApiStatus { LOADING, ERROR, DONE }
 
 class GameOverviewViewModel(application: Application) : ViewModel() {
     private val database = FloorballDatabase.getInstance(application.applicationContext)

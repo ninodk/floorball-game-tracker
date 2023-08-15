@@ -7,7 +7,6 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.floorball_game_tracker.R
 import com.example.floorball_game_tracker.domain.Game
 import com.example.floorball_game_tracker.screens.home.GameAdapter
-import com.example.floorball_game_tracker.screens.home.GameApiStatus
 
 @BindingAdapter("gameApiStatus")
 fun ImageView.bindStatus(status: GameApiStatus) {
