@@ -47,7 +47,7 @@
     <fragment
         android:id="@+id/addGameFragment"
         android:name="com.example.floorball_game_tracker.screens.addGame.AddGameFragment"
-        android:label="AddGameFragment"
+        android:label="Add a Game"
         tools:layout="@layout/fragment_add_game"
         >
         <action
