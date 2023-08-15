@@ -43,7 +43,7 @@ class GameRepository(private val database: FloorballDatabase) {
         }
     }
     suspend fun finishGameAndSaveToDatabase(game: Game) {
-        return withContext(Dispatchers.IO) {
+        withContext(Dispatchers.IO) {
             database.databaseGameDao.update(game.asDatabaseModel())
         }
     }

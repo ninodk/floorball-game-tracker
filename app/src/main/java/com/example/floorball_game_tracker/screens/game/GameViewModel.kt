@@ -25,9 +25,9 @@ class GameViewModel(game: Game, application: Application) :
         private const val DONE = 0L
         // Number of milliseconds in a second
         private const val ONE_SECOND = 1000L
-        private const val ONE_MINUTE = ONE_SECOND * 60
+        private const val ONE_MINUTE = ONE_SECOND * 60L
         // A game of Floorball is 60 minutes
-        private const val COUNTDOWN_TIME = ONE_MINUTE * 60
+        private const val COUNTDOWN_TIME = ONE_MINUTE * 60L
     }
 
     private val timer: CountDownTimer
@@ -85,6 +85,7 @@ class GameViewModel(game: Game, application: Application) :
 
     init {
         _selectedGame.value = game
+
         Timber.i("init from gameViewModel is called")
         timer = object : CountDownTimer(COUNTDOWN_TIME, ONE_SECOND) {
             override fun onTick(millisUntilFinished: Long) {
@@ -104,6 +105,8 @@ class GameViewModel(game: Game, application: Application) :
         _gameStarted.value = false
         _gamePaused.value = false
         _gameEnded.value = false
+        home = _selectedGame.value!!.scoreHome
+        away = _selectedGame.value!!.scoreAway
     }
 
     fun startGame() {
@@ -117,9 +120,10 @@ class GameViewModel(game: Game, application: Application) :
     }
 
     fun endGame() {
-        timer.onFinish()
-        _selectedGame.value!!.scoreHome = _scoreHome.value!!
-        _selectedGame.value!!.scoreAway = _scoreAway.value!!
+        timer.cancel()
+        _gameEnded.value = true
+        _gameStarted.value = false
+        _gamePaused.value = false
         saveGame()
     }
 
@@ -131,11 +135,11 @@ class GameViewModel(game: Game, application: Application) :
 
     fun goalHomeTeam() {
         home++
-        _scoreHome.value = home
+        _selectedGame.value!!.scoreHome = home
     }
 
     fun goalAwayTeam() {
         away++
-        _scoreAway.value = away
+        _selectedGame.value?.scoreAway = away
     }
 }
