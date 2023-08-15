@@ -8,15 +8,20 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Transformations
 import androidx.lifecycle.viewModelScope
+import com.example.floorball_game_tracker.database.FloorballDatabase
 import com.example.floorball_game_tracker.database.games.DatabaseGame
 import com.example.floorball_game_tracker.database.games.DatabaseGameDao
+import com.example.floorball_game_tracker.repository.GameRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import timber.log.Timber
 
-class GameViewModel(val database: DatabaseGameDao, application: Application) :
+class GameViewModel(application: Application) :
     AndroidViewModel(application) {
+
+    private val database = FloorballDatabase.getInstance(application.applicationContext)
+    private val repository = GameRepository(database)
 
     companion object {
         // The game ends when the time is up
@@ -101,7 +106,7 @@ class GameViewModel(val database: DatabaseGameDao, application: Application) :
             _gameStarted.value = false
             _gamePaused.value = false
             _gameEnded.value = false
-            _selectedGame.value = getCurrentGameFromDatabase(gameId)
+            _selectedGame.value = repository.getCurrentGameFromDatabase(gameId)
             _homeTeam.value = _selectedGame.value?.homeTeam
             _awayTeam.value = _selectedGame.value?.awayTeam
             _scoreHome.value = _selectedGame.value?.scoreHome?.toInt() ?: 0
@@ -128,7 +133,7 @@ class GameViewModel(val database: DatabaseGameDao, application: Application) :
 
     private fun saveGame() {
         viewModelScope.launch {
-            selectedGame.value?.let { finishGameAndSaveToDatabase(it) }
+            selectedGame.value?.let { repository.finishGameAndSaveToDatabase(it) }
         }
     }
 
@@ -140,18 +145,5 @@ class GameViewModel(val database: DatabaseGameDao, application: Application) :
     fun goalAwayTeam() {
         away++
         _scoreAway.value = away
-    }
-
-    // Suspend functions
-    private suspend fun getCurrentGameFromDatabase(currentGameId: Long): DatabaseGame? {
-        return withContext(Dispatchers.IO) {
-            database.get(currentGameId)
-        }
-    }
-
-    private suspend fun finishGameAndSaveToDatabase(game: DatabaseGame) {
-        return withContext(Dispatchers.IO) {
-            database.update(game)
-        }
     }
 }

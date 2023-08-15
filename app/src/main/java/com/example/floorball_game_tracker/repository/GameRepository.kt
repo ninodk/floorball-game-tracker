@@ -3,6 +3,7 @@ package com.example.floorball_game_tracker.repository
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.Transformations
 import com.example.floorball_game_tracker.database.FloorballDatabase
+import com.example.floorball_game_tracker.database.games.DatabaseGame
 import com.example.floorball_game_tracker.database.games.asDomainModel
 import com.example.floorball_game_tracker.domain.Game
 import com.example.floorball_game_tracker.domain.asDatabaseModel
@@ -34,6 +35,16 @@ class GameRepository(private val database: FloorballDatabase) {
     suspend fun saveGameToDatabase(game: Game) {
         withContext(Dispatchers.IO) {
             database.databaseGameDao.insert(game.asDatabaseModel())
+        }
+    }
+    suspend fun getCurrentGameFromDatabase(currentGameId: Long): DatabaseGame? {
+        return withContext(Dispatchers.IO) {
+            database.databaseGameDao.get(currentGameId)
+        }
+    }
+    suspend fun finishGameAndSaveToDatabase(game: DatabaseGame) {
+        return withContext(Dispatchers.IO) {
+            database.databaseGameDao.update(game)
         }
     }
 }
