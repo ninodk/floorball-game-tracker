@@ -1,9 +1,11 @@
 package com.example.floorball_game_tracker.screens.addGame
 
+import android.content.Context
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.inputmethod.InputMethodManager
 import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
@@ -39,12 +41,14 @@ class AddGameFragment : Fragment() {
         viewModel.saveEvent.observe(viewLifecycleOwner) { saveEvent ->
             if (saveEvent) {
                 viewModel.saveGame(binding.inputHomeTeam.text.toString(), binding.inputAwayTeam.text.toString())
+                // Verbergen van toetsenbord na input
+                val imm = requireContext().getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
+                imm.hideSoftInputFromWindow(binding.saveNewGameBtn.windowToken, 0)
                 // navigate to GameFragment
                 view?.findNavController()?.navigate(AddGameFragmentDirections.actionAddGameFragmentToHomeFragment())
                 viewModel.saveEventDone()
             }
         }
-
         return binding.root
     }
 }
