@@ -1,5 +1,7 @@
 package com.example.floorball_game_tracker.repository
 
+import android.os.Build
+import androidx.annotation.RequiresApi
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.Transformations
 import com.example.floorball_game_tracker.database.FloorballDatabase
@@ -17,6 +19,7 @@ class GameRepository(private val database: FloorballDatabase) {
     /**
      * LiveData database game objecten van de database omzetten in domein objecten met transformations
      */
+    @RequiresApi(Build.VERSION_CODES.O)
     val games: LiveData<List<Game>> =
         Transformations.map(database.databaseGameDao.getAllGamesAsLiveData()) {
             it.asDomainModel()
