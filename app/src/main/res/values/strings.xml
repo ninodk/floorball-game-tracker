@@ -30,4 +30,5 @@
     <string name="games_title_text">Games (%d)</string>
     <string name="game_item_vs_text">VS</string>
     <string name="api_status_content_text">This is an image that describes the status of a network connection</string>
+    <string name="pick_a_date_button_text">Pick a Date</string>
 </resources>

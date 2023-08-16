@@ -37,7 +37,6 @@ class GameRepository(private val database: FloorballDatabase) {
             database.databaseGameDao.insertAll(*games.asDatabaseModel())
         }
     }
-    @RequiresApi(Build.VERSION_CODES.O)
     suspend fun saveGameToDatabase(game: Game) {
         withContext(Dispatchers.IO) {
             database.databaseGameDao.insert(game.asDatabaseModel())

@@ -1,6 +1,8 @@
 package com.example.floorball_game_tracker.screens.addGame
 
 import android.app.Application
+import android.os.Build
+import androidx.annotation.RequiresApi
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
@@ -8,6 +10,7 @@ import androidx.lifecycle.viewModelScope
 import com.example.floorball_game_tracker.database.FloorballDatabase
 import com.example.floorball_game_tracker.domain.Game
 import com.example.floorball_game_tracker.repository.GameRepository
+import com.example.floorball_game_tracker.utils.formatDateTimeToLocal
 import kotlinx.coroutines.launch
 
 class AddGameViewModel(application: Application) : AndroidViewModel(application) {
@@ -19,8 +22,13 @@ class AddGameViewModel(application: Application) : AndroidViewModel(application)
     val saveEvent: LiveData<Boolean>
         get() = _saveEvent
 
+    private val _chooseDateEvent = MutableLiveData<Boolean>()
+    val chooseDateEvent: LiveData<Boolean>
+        get() = _chooseDateEvent
+
     init {
         _saveEvent.value = false
+        _chooseDateEvent.value = false
     }
 
     fun saveGameClick() {
@@ -31,9 +39,19 @@ class AddGameViewModel(application: Application) : AndroidViewModel(application)
         _saveEvent.value = false
     }
 
-    fun saveGame(homeTeam: String, awayTeam: String) {
+    fun chooseDateClick() {
+        _chooseDateEvent.value = true
+    }
+
+    fun chooseDateDone() {
+        _chooseDateEvent.value = false
+    }
+
+    @RequiresApi(Build.VERSION_CODES.O)
+    fun saveGame(homeTeam: String, awayTeam: String, dateTime: Long) {
         viewModelScope.launch {
-            val game = Game(0L, homeTeam, "", awayTeam, "", 1, 2, "2020-09-06T13:30:00+00:00")
+            val parsedDateTime = formatDateTimeToLocal(dateTime)
+            val game = Game(0L, homeTeam, "", awayTeam, "", 0, 0, parsedDateTime)
             gameRepository.saveGameToDatabase(game)
         }
     }
