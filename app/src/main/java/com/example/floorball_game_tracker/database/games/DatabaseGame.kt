@@ -1,12 +1,9 @@
 package com.example.floorball_game_tracker.database.games
 
-import android.os.Build
-import androidx.annotation.RequiresApi
 import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 import com.example.floorball_game_tracker.domain.Game
-import com.example.floorball_game_tracker.utils.formatDateTimeFromISO
 
 @Entity(tableName = "floorball_game_table")
 data class DatabaseGame(
@@ -38,7 +35,6 @@ data class DatabaseGame(
 )
 
 // extensie functie
-@RequiresApi(Build.VERSION_CODES.O)
 fun List<DatabaseGame>.asDomainModel(): List<Game> {
     return map {
         Game(
@@ -49,7 +45,7 @@ fun List<DatabaseGame>.asDomainModel(): List<Game> {
             awayTeamLogo = it.awayTeamLogo,
             scoreHome = it.scoreHome,
             scoreAway = it.scoreAway,
-            dateTime = formatDateTimeFromISO(it.dateTime)
+            dateTime = it.dateTime
         )
     }
 }

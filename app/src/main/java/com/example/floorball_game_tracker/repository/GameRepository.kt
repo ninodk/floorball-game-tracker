@@ -19,7 +19,7 @@ class GameRepository(private val database: FloorballDatabase) {
     /**
      * LiveData database game objecten van de database omzetten in domein objecten met transformations
      */
-    @RequiresApi(Build.VERSION_CODES.O)
+
     val games: LiveData<List<Game>> =
         Transformations.map(database.databaseGameDao.getAllGamesAsLiveData()) {
             it.asDomainModel()
@@ -27,6 +27,8 @@ class GameRepository(private val database: FloorballDatabase) {
     /**
      * refreshGames() - request naar API en nieuwe versie bewaren in db
      */
+
+    @RequiresApi(Build.VERSION_CODES.O)
     suspend fun refreshGames() {
         withContext(Dispatchers.IO) {
             val games = GameApiService.INSTANCE.getGames().await()
@@ -35,6 +37,7 @@ class GameRepository(private val database: FloorballDatabase) {
             database.databaseGameDao.insertAll(*games.asDatabaseModel())
         }
     }
+    @RequiresApi(Build.VERSION_CODES.O)
     suspend fun saveGameToDatabase(game: Game) {
         withContext(Dispatchers.IO) {
             database.databaseGameDao.insert(game.asDatabaseModel())
@@ -45,6 +48,7 @@ class GameRepository(private val database: FloorballDatabase) {
             database.databaseGameDao.get(currentGameId)
         }
     }
+    @RequiresApi(Build.VERSION_CODES.O)
     suspend fun finishGameAndSaveToDatabase(game: Game) {
         withContext(Dispatchers.IO) {
             database.databaseGameDao.update(game.asDatabaseModel())
