@@ -105,8 +105,8 @@ class GameViewModel(game: Game, application: Application) :
         _gameStarted.value = false
         _gamePaused.value = false
         _gameEnded.value = false
-        home = _selectedGame.value!!.scoreHome
-        away = _selectedGame.value!!.scoreAway
+        _scoreHome.value = _selectedGame.value!!.scoreHome
+        _scoreAway.value = _selectedGame.value!!.scoreAway
     }
 
     fun startGame() {
@@ -129,17 +129,17 @@ class GameViewModel(game: Game, application: Application) :
 
     private fun saveGame() {
         viewModelScope.launch {
+            _selectedGame.value!!.scoreHome = _scoreHome.value!!
+            _selectedGame.value!!.scoreAway = _scoreAway.value!!
             _selectedGame.value!!.let { repository.finishGameAndSaveToDatabase(it) }
         }
     }
 
     fun goalHomeTeam() {
-        home++
-        _selectedGame.value!!.scoreHome = home
+        _scoreHome.value = _scoreHome.value!!.plus(1)
     }
 
     fun goalAwayTeam() {
-        away++
-        _selectedGame.value?.scoreAway = away
+        _scoreAway.value = _scoreAway.value!!.plus(1)
     }
 }
