@@ -8,6 +8,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.ViewModelProvider
 import com.example.floorball_game_tracker.R
 import com.example.floorball_game_tracker.databinding.FragmentGameBinding
 import timber.log.Timber
@@ -24,6 +25,7 @@ class GameFragment : Fragment() {
         super.onAttach(activity)
         Timber.i("onAttach Activity")
     }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         Timber.i("onCreate")
@@ -33,28 +35,17 @@ class GameFragment : Fragment() {
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View? {
+    ): View {
         Timber.i("onCreateView")
         // Inflate the layout for this fragment
         binding = DataBindingUtil.inflate(inflater, R.layout.fragment_game, container, false)
+        // Get an instance of the appContext to setup the database
+        val appContext = requireActivity().application
+        val selectedGame = GameFragmentArgs.fromBundle(requireArguments()).selectedGame
+        val viewModelFactory = GameViewModelFactory(selectedGame, appContext)
+        binding.viewModel = ViewModelProvider(this, viewModelFactory)[GameViewModel::class.java]
+        binding.lifecycleOwner = this
 
-        binding.gameBook = GameBook()
-
-        binding.apply {
-            gameBook?.newGame()
-            homeTeamTxt.text = gameBook?.homeTeam
-            awayTeamTxt.text = gameBook?.awayTeam
-            invalidateAll()
-
-            binding.goalHomeBtn.setOnClickListener {
-                gameBook?.updateHomeScore()
-                invalidateAll()
-            }
-            binding.goalAwayBtn.setOnClickListener {
-                gameBook?.updateAwayScore()
-                invalidateAll()
-            }
-        }
         return binding.root
     }
 

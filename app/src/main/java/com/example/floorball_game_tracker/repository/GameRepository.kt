@@ -1,0 +1,50 @@
+package com.example.floorball_game_tracker.repository
+
+import androidx.lifecycle.LiveData
+import androidx.lifecycle.Transformations
+import com.example.floorball_game_tracker.database.FloorballDatabase
+import com.example.floorball_game_tracker.database.games.DatabaseGame
+import com.example.floorball_game_tracker.database.games.asDomainModel
+import com.example.floorball_game_tracker.domain.Game
+import com.example.floorball_game_tracker.domain.asDatabaseModel
+import com.example.floorball_game_tracker.network.GameApiService
+import com.example.floorball_game_tracker.network.asDatabaseModel
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+
+class GameRepository(private val database: FloorballDatabase) {
+
+    /**
+     * LiveData database game objecten van de database omzetten in domein objecten met transformations
+     */
+    val games: LiveData<List<Game>> =
+        Transformations.map(database.databaseGameDao.getAllGamesAsLiveData()) {
+            it.asDomainModel()
+        }
+    /**
+     * refreshGames() - request naar API en nieuwe versie bewaren in db
+     */
+    suspend fun refreshGames() {
+        withContext(Dispatchers.IO) {
+            val games = GameApiService.INSTANCE.getGames().await()
+            // * - kotlin spread operator, spreads de array in verschillende velden
+            // converteerd een lijst van games naar het vararg type
+            database.databaseGameDao.insertAll(*games.asDatabaseModel())
+        }
+    }
+    suspend fun saveGameToDatabase(game: Game) {
+        withContext(Dispatchers.IO) {
+            database.databaseGameDao.insert(game.asDatabaseModel())
+        }
+    }
+    suspend fun getCurrentGameFromDatabase(currentGameId: Long): DatabaseGame? {
+        return withContext(Dispatchers.IO) {
+            database.databaseGameDao.get(currentGameId)
+        }
+    }
+    suspend fun finishGameAndSaveToDatabase(game: Game) {
+        withContext(Dispatchers.IO) {
+            database.databaseGameDao.update(game.asDatabaseModel())
+        }
+    }
+}

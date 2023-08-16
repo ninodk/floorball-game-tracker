@@ -8,6 +8,8 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
+import androidx.navigation.Navigation
 import androidx.navigation.findNavController
 import com.example.floorball_game_tracker.R
 import com.example.floorball_game_tracker.databinding.FragmentHomeBinding
@@ -15,6 +17,13 @@ import timber.log.Timber
 
 class HomeFragment : Fragment() {
     private lateinit var binding: FragmentHomeBinding
+
+    private val viewModel: GameOverviewViewModel by viewModels {
+        // Get an instance of the appContext to setup the database
+        val appContext = requireActivity().application
+        // use a factory to pass the database reference to the viewModel
+        GameOverviewViewModelFactory(appContext)
+    }
 
     override fun onAttach(context: Context) {
         super.onAttach(context)
@@ -35,16 +44,27 @@ class HomeFragment : Fragment() {
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View? {
+    ): View {
         Timber.i("onCreateView")
         // Inflate the layout for this fragment
         binding = DataBindingUtil.inflate(inflater, R.layout.fragment_home, container, false)
 
-        binding.startGameBtn.setOnClickListener { view: View ->
-            view.findNavController()
-                .navigate(HomeFragmentDirections.actionHomeFragmentToGameFragment())
+        binding.apply {
+            viewModel = this@HomeFragment.viewModel
+            lifecycleOwner = this@HomeFragment.viewLifecycleOwner // GameFragment is ViewLifecycleOwner
+            newGameFab?.setOnClickListener(Navigation.createNavigateOnClickListener(R.id.addGameFragment))
         }
-
+        binding.gamesList?.adapter = GameAdapter(
+            GamesListener {
+                viewModel.displaySelectedGame(it)
+            }
+        )
+        viewModel.navigateSelectedGame.observe(viewLifecycleOwner) {
+            if (it != null) {
+                view?.findNavController()?.navigate(HomeFragmentDirections.actionHomeFragmentToGameFragment(it))
+                viewModel.displaySelectedGameComplete()
+            }
+        }
         return binding.root
     }
 

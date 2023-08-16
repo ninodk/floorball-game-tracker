@@ -13,4 +13,10 @@
     <string name="about_app_menu_item">À propos de l\'application</string>
     <string name="switch_to_english">Passer à l\'anglais</string>
     <string name="switch_to_french">Passer au français</string>
+    <string name="new_game_button">Nouveau jeu</string>
+    <string name="timerGame_text">Minuterie</string>
+    <string name="end_game_button">Finir</string>
+    <string name="pauze_game_button">Pause</string>
+    <string name="home_team_image_content_description">Image de l\'équipe locale</string>
+    <string name="away_team_image_content_description">Image de l\'équipe en déplacement</string>
 </resources>
