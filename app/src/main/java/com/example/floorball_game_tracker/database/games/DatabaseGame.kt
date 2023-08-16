@@ -29,6 +29,9 @@ data class DatabaseGame(
     @ColumnInfo(name = "scoreAway")
     var scoreAway: Int,
 
+    @ColumnInfo(name = "dateTime")
+    var dateTime: String,
+
 )
 // extensie functie
 fun List<DatabaseGame>.asDomainModel(): List<Game> {

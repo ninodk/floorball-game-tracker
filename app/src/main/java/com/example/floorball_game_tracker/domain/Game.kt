@@ -12,7 +12,8 @@ data class Game(
     val awayTeam: String,
     val awayTeamLogo: String,
     var scoreHome: Int,
-    var scoreAway: Int
+    var scoreAway: Int,
+    var dateTime: String,
 ) : Parcelable
 
 fun Game.asDatabaseModel(): DatabaseGame {
@@ -23,6 +24,7 @@ fun Game.asDatabaseModel(): DatabaseGame {
         awayTeam = awayTeam,
         awayTeamLogo = awayTeamLogo,
         scoreHome = scoreHome,
-        scoreAway = scoreAway
+        scoreAway = scoreAway,
+        dateTime = dateTime
     )
 }

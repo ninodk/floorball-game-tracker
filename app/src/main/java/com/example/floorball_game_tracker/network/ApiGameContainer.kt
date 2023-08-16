@@ -9,6 +9,8 @@ data class ApiGameContainer(
 
 data class ApiGame(
     var gameId: Long = 0L,
+    @Json(name = "date")
+    var dateTime: String,
     var teams: ApiTeam,
     var scores: ApiScores,
 
@@ -56,6 +58,7 @@ fun ApiGameContainer.asDatabaseModel(): Array<DatabaseGame> {
             awayTeamLogo = it.teams.away.awayLogo,
             scoreHome = it.scores.scoreHome,
             scoreAway = it.scores.scoreAway,
+            dateTime = it.dateTime
         )
     }.toTypedArray() // database model moet met een array werken om vararg te kunnen gebruiken
 }
