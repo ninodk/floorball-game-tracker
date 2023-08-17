@@ -9,6 +9,7 @@ import com.example.floorball_game_tracker.database.FloorballDatabase
 import com.example.floorball_game_tracker.domain.Game
 import com.example.floorball_game_tracker.repository.GameRepository
 import com.example.floorball_game_tracker.screens.utils.GameApiStatus
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 
 class GameOverviewViewModel(application: Application) : ViewModel() {
@@ -68,5 +69,10 @@ class GameOverviewViewModel(application: Application) : ViewModel() {
     }
     fun displaySelectedGameComplete() {
         _navigateSelectedGame.value = null
+    }
+
+    override fun onCleared() {
+        super.onCleared()
+        viewModelScope.cancel()
     }
 }

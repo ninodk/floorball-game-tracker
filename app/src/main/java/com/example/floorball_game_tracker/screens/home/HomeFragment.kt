@@ -27,17 +27,17 @@ class HomeFragment : Fragment() {
 
     override fun onAttach(context: Context) {
         super.onAttach(context)
-        Timber.i("onAttach Context")
+        Timber.i("onAttach Context", tag)
     }
 
     override fun onAttach(activity: Activity) {
         super.onAttach(activity)
-        Timber.i("onAttach Activity")
+        Timber.i("onAttach Activity", tag)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        Timber.i("onCreate")
+        Timber.i("onCreate", tag)
     }
 
     override fun onCreateView(
@@ -45,7 +45,7 @@ class HomeFragment : Fragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        Timber.i("onCreateView")
+        Timber.i("onCreateView", tag)
         // Inflate the layout for this fragment
         binding = DataBindingUtil.inflate(inflater, R.layout.fragment_home, container, false)
 
@@ -70,32 +70,32 @@ class HomeFragment : Fragment() {
 
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)
-        Timber.i("onActivityCreated")
+        Timber.i("onActivityCreated", tag)
     }
 
     override fun onStart() {
         super.onStart()
-        Timber.i("onStart")
+        Timber.i("onStart", tag)
     }
 
     override fun onResume() {
         super.onResume()
-        Timber.i("onResume")
+        Timber.i("onResume", tag)
     }
 
     override fun onPause() {
         super.onPause()
-        Timber.i("onPause")
+        Timber.i("onPause", tag)
     }
 
     override fun onStop() {
         super.onStop()
-        Timber.i("onStop")
+        Timber.i("onStop", tag)
     }
 
     override fun onDestroyView() {
         super.onDestroyView()
-        Timber.i("onDestroyView")
+        Timber.i("onDestroyView", tag)
     }
 
     override fun onDestroy() {
