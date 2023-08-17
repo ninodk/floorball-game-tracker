@@ -14,11 +14,14 @@ import androidx.fragment.app.viewModels
 import androidx.navigation.findNavController
 import com.example.floorball_game_tracker.R
 import com.example.floorball_game_tracker.databinding.FragmentAddGameBinding
+import com.example.floorball_game_tracker.utils.setupSnackbar
 import com.google.android.material.datepicker.CalendarConstraints
 import com.google.android.material.datepicker.DateValidatorPointForward
 import com.google.android.material.datepicker.MaterialDatePicker
+import com.google.android.material.snackbar.Snackbar
 import timber.log.Timber
 
+@RequiresApi(Build.VERSION_CODES.O)
 class AddGameFragment : Fragment() {
     private lateinit var binding: FragmentAddGameBinding
 
@@ -29,7 +32,7 @@ class AddGameFragment : Fragment() {
         AddGameViewModelFactory(appContext)
     }
 
-    @RequiresApi(Build.VERSION_CODES.O)
+
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -56,36 +59,41 @@ class AddGameFragment : Fragment() {
         datePicker.addOnPositiveButtonClickListener {
             Timber.i("Date: ${datePicker.selection}")
             binding.dateGameText.text = datePicker.headerText
+            viewModel.datePicked(it)
             viewModel.chooseDateDone()
+
         }
         viewModel.chooseDateEvent.observe(viewLifecycleOwner) {
             if (it) {
                 datePicker.show(childFragmentManager, "addGameDatePicker")
             }
         }
-        viewModel.saveEvent.observe(viewLifecycleOwner) { saveEvent ->
-            if (saveEvent) {
-                datePicker.selection?.let {
-                    viewModel.saveGame(
-                        binding.inputHomeTeam.text.toString(),
-                        binding.inputAwayTeam.text.toString(),
-                        it
-                    )
-                }
+        viewModel.saveEventClicked.observe(viewLifecycleOwner) { it ->
+            if (it) {
+                viewModel.saveGame(binding.inputHomeTeam.text.toString(), binding.inputAwayTeam.text.toString())
                 // Verbergen van toetsenbord na input
                 val imm =
                     requireContext().getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
                 imm.hideSoftInputFromWindow(binding.saveNewGameBtn.windowToken, 0)
                 // navigate to GameFragment
+
+            }
+        }
+        viewModel.saveEventDone.observe(viewLifecycleOwner) {
+            if(it){
                 view?.findNavController()
                     ?.navigate(AddGameFragmentDirections.actionAddGameFragmentToHomeFragment())
-                viewModel.saveEventDone()
             }
         }
         return binding.root
     }
-
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        setupSnackbar()
+        //setupDatePicker()
+    }
+
+    private fun setupSnackbar() {
+        view?.setupSnackbar(this, viewModel.snackbarText, Snackbar.LENGTH_SHORT)
     }
 }
