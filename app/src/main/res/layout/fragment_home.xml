@@ -37,6 +37,16 @@
                 app:layout_constraintVertical_chainStyle="packed"
                 tools:text="Games (0)" />
 
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/chipGroup"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:layout_constraintBottom_toTopOf="@+id/gamesList"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/gamesTitle_text"
+                app:layout_constraintTop_toTopOf="parent"
+                app:singleSelection="true" />
+
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/gamesList"
                 android:layout_width="0dp"

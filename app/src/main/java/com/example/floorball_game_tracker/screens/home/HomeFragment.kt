@@ -12,6 +12,7 @@ import androidx.fragment.app.viewModels
 import androidx.navigation.findNavController
 import com.example.floorball_game_tracker.R
 import com.example.floorball_game_tracker.databinding.FragmentHomeBinding
+import com.google.android.material.chip.Chip
 import timber.log.Timber
 
 class HomeFragment : Fragment() {
@@ -55,6 +56,10 @@ class HomeFragment : Fragment() {
                 it.findNavController().navigate(HomeFragmentDirections.actionHomeFragmentToAddGameFragment())
             }
         }
+        addChips(
+            listOf("Tomorrow", "Today")
+        )
+
         binding.gamesList?.adapter = GameAdapter(
             GamesListener {
                 viewModel.displaySelectedGame(it)
@@ -67,6 +72,28 @@ class HomeFragment : Fragment() {
             }
         }
         return binding.root
+    }
+
+    /**
+     * Voor een lijst van chips gaan we voor elk een chip gaan inflaten (op basis van filter_chip layout)
+     *      we zetten properties text en tag erop
+     *      tag geven en of de chip gechecked is geven we mee aan de filter chip functie
+     */
+    private fun addChips(chips: List<String>) {
+        val chipGroup = binding.chipGroup
+        val inflater = LayoutInflater.from(chipGroup?.context)
+        chips.forEach {
+            val chip = inflater.inflate(R.layout.filter_chip, chipGroup, false) as Chip
+            chip.text = it // Today, tomorrow, ...
+            chip.tag = it // elke view heeft een tag waar we laten naar kunnen verwijzen (niet zichtbaar, maar handig als tekst vertaald wordt enz)
+            chip.setOnCheckedChangeListener {
+                button, isChecked ->
+                //
+                viewModel.filterChip(button.tag as String, isChecked) // button.tag == it
+            }
+            // Definiëren van de locatie van de chip binnen de chipgroup
+            chipGroup?.addView(chip)
+        }
     }
 
     override fun onActivityCreated(savedInstanceState: Bundle?) {

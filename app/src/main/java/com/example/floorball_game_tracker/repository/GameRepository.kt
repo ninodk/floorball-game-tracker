@@ -11,9 +11,12 @@ import com.example.floorball_game_tracker.domain.Game
 import com.example.floorball_game_tracker.domain.asDatabaseModel
 import com.example.floorball_game_tracker.network.GameApiService
 import com.example.floorball_game_tracker.network.asDatabaseModel
+import com.example.floorball_game_tracker.utils.formatStringToLocalDateTime
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import java.time.LocalDateTime
 
+@RequiresApi(Build.VERSION_CODES.O)
 class GameRepository(private val database: FloorballDatabase) {
 
     /**
@@ -27,8 +30,6 @@ class GameRepository(private val database: FloorballDatabase) {
     /**
      * refreshGames() - request naar API en nieuwe versie bewaren in db
      */
-
-    @RequiresApi(Build.VERSION_CODES.O)
     suspend fun refreshGames() {
         withContext(Dispatchers.IO) {
             val games = GameApiService.INSTANCE.getGames().await()
@@ -47,10 +48,31 @@ class GameRepository(private val database: FloorballDatabase) {
             database.databaseGameDao.get(currentGameId)
         }
     }
-    @RequiresApi(Build.VERSION_CODES.O)
     suspend fun finishGameAndSaveToDatabase(game: Game) {
         withContext(Dispatchers.IO) {
             database.databaseGameDao.update(game.asDatabaseModel())
         }
+    }
+
+    fun getGamesForToday(): LiveData<List<Game>>? {
+        val currentDate = LocalDateTime.now()
+        val gamesForToday = Transformations.map(games) { gameList ->
+            gameList.filter { game ->
+                val gameDate = formatStringToLocalDateTime(game.dateTime)
+                gameDate.toLocalDate() == currentDate.toLocalDate()
+            }
+        }
+        return gamesForToday
+    }
+
+    fun getGamesForTomorrow(): LiveData<List<Game>>? {
+        val tomorrowDate = LocalDateTime.now().plusDays(1).toLocalDate()
+        val gamesForTomorrow = Transformations.map(games) { gameList ->
+            gameList.filter { game ->
+                val gameDate = formatStringToLocalDateTime(game.dateTime)
+                gameDate.toLocalDate() == tomorrowDate
+            }
+        }
+        return gamesForTomorrow
     }
 }
