@@ -10,7 +10,6 @@ import android.view.ViewGroup
 import androidx.annotation.RequiresApi
 import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.viewModels
 import androidx.lifecycle.ViewModelProvider
 import com.example.floorball_game_tracker.R
 import com.example.floorball_game_tracker.databinding.FragmentGameBinding
@@ -66,12 +65,11 @@ class GameFragment : Fragment() {
         Timber.i("onStart")
     }
 
-
     override fun onResume() {
         super.onResume()
         Timber.i("onResume")
-        viewModel.expired.observe(viewLifecycleOwner){
-            if(it){
+        viewModel.expired.observe(viewLifecycleOwner) {
+            if (it) {
                 viewModel.stopTimer()
             }
         }
@@ -85,9 +83,7 @@ class GameFragment : Fragment() {
     override fun onStop() {
         super.onStop()
         Timber.i("onStop")
-
     }
-
 
     override fun onDestroyView() {
         super.onDestroyView()

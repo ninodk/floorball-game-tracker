@@ -35,7 +35,7 @@ class GameViewModel(game: Game, application: Application) :
         private const val COUNTDOWN_TIME = ONE_MINUTE * 60L
     }
 
-    //private val timer: CountDownTimer
+    // private val timer: CountDownTimer
 
     private val _currentTime = MutableLiveData<Long>()
     val currentTime: LiveData<Long>
@@ -112,13 +112,12 @@ class GameViewModel(game: Game, application: Application) :
         startTimer()
         _gameStarted.value = true
     }
-    fun startTimer(){
+    fun startTimer() {
         timer?.cancel()
         timer = null
         timer = object : CountDownTimer(COUNTDOWN_TIME, ONE_SECOND) {
             override fun onTick(millisUntilFinished: Long) {
                 _currentTime.value = (millisUntilFinished / ONE_SECOND)
-
             }
             override fun onFinish() {
                 _currentTime.value = DONE
@@ -129,7 +128,7 @@ class GameViewModel(game: Game, application: Application) :
         timer?.start()
     }
 
-    fun stopTimer(){
+    fun stopTimer() {
         timer?.cancel()
     }
 
