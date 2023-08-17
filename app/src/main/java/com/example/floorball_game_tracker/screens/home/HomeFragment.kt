@@ -9,7 +9,6 @@ import android.view.ViewGroup
 import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
-import androidx.navigation.Navigation
 import androidx.navigation.findNavController
 import com.example.floorball_game_tracker.R
 import com.example.floorball_game_tracker.databinding.FragmentHomeBinding
@@ -52,7 +51,9 @@ class HomeFragment : Fragment() {
         binding.apply {
             viewModel = this@HomeFragment.viewModel
             lifecycleOwner = this@HomeFragment.viewLifecycleOwner // GameFragment is ViewLifecycleOwner
-            newGameFab?.setOnClickListener(Navigation.createNavigateOnClickListener(R.id.addGameFragment))
+            newGameFab?.setOnClickListener {
+                it.findNavController().navigate(HomeFragmentDirections.actionHomeFragmentToAddGameFragment())
+            }
         }
         binding.gamesList?.adapter = GameAdapter(
             GamesListener {
