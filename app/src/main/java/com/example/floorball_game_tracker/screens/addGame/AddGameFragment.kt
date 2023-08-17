@@ -32,7 +32,6 @@ class AddGameFragment : Fragment() {
         AddGameViewModelFactory(appContext)
     }
 
-
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -61,7 +60,6 @@ class AddGameFragment : Fragment() {
             binding.dateGameText.text = datePicker.headerText
             viewModel.datePicked(it)
             viewModel.chooseDateDone()
-
         }
         viewModel.chooseDateEvent.observe(viewLifecycleOwner) {
             if (it) {
@@ -76,11 +74,10 @@ class AddGameFragment : Fragment() {
                     requireContext().getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
                 imm.hideSoftInputFromWindow(binding.saveNewGameBtn.windowToken, 0)
                 // navigate to GameFragment
-
             }
         }
         viewModel.saveEventDone.observe(viewLifecycleOwner) {
-            if(it){
+            if (it) {
                 view?.findNavController()
                     ?.navigate(AddGameFragmentDirections.actionAddGameFragmentToHomeFragment())
             }
@@ -90,7 +87,6 @@ class AddGameFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         setupSnackbar()
-        //setupDatePicker()
     }
 
     private fun setupSnackbar() {
