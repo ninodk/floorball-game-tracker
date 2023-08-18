@@ -1,6 +1,9 @@
 package com.example.floorball_game_tracker.network
 
+import android.os.Build
+import androidx.annotation.RequiresApi
 import com.example.floorball_game_tracker.database.games.DatabaseGame
+import com.example.floorball_game_tracker.utils.formatISODateTimeToString
 import com.squareup.moshi.Json
 
 data class ApiGameContainer(
@@ -9,6 +12,8 @@ data class ApiGameContainer(
 
 data class ApiGame(
     var gameId: Long = 0L,
+    @Json(name = "date")
+    var dateTime: String,
     var teams: ApiTeam,
     var scores: ApiScores,
 
@@ -46,6 +51,7 @@ data class ApiScores(
 )
 
 // Extensie functie
+@RequiresApi(Build.VERSION_CODES.O)
 fun ApiGameContainer.asDatabaseModel(): Array<DatabaseGame> {
     return response.map {
         DatabaseGame(
@@ -56,6 +62,7 @@ fun ApiGameContainer.asDatabaseModel(): Array<DatabaseGame> {
             awayTeamLogo = it.teams.away.awayLogo,
             scoreHome = it.scores.scoreHome,
             scoreAway = it.scores.scoreAway,
+            dateTime = formatISODateTimeToString(it.dateTime)
         )
     }.toTypedArray() // database model moet met een array werken om vararg te kunnen gebruiken
 }

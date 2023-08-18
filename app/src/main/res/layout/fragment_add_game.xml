@@ -4,6 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <data>
+
         <variable
             name="viewModel"
             type="com.example.floorball_game_tracker.screens.addGame.AddGameViewModel" />
@@ -17,67 +18,89 @@
 
         <TextView
             android:id="@+id/addGameTitle_text"
-            android:layout_width="0dp"
+            style="@style/text_style"
+            android:layout_width="347dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="32dp"
-            android:layout_marginEnd="32dp"
-            android:layout_marginBottom="16dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginEnd="16dp"
             android:text="@string/add_game_title_text"
             android:textAlignment="center"
+            android:textAllCaps="true"
             android:textSize="28sp"
-            app:layout_constraintBottom_toTopOf="@+id/inputHomeTeam"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.5"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_chainStyle="packed" />
+            app:layout_constraintTop_toTopOf="parent" />
 
         <EditText
             android:id="@+id/inputHomeTeam"
-            android:layout_width="0dp"
+            android:layout_width="347dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="32dp"
-            android:layout_marginEnd="32dp"
-            android:layout_marginBottom="8dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="32dp"
+            android:layout_marginEnd="16dp"
             android:ems="10"
             android:hint="@string/input_hint_home_team"
             android:inputType="textPersonName"
             android:minHeight="48dp"
-            app:layout_constraintBottom_toTopOf="@+id/inputAwayTeam"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.5"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/addGameTitle_text" />
 
         <EditText
             android:id="@+id/inputAwayTeam"
-            android:layout_width="0dp"
+            android:layout_width="347dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="32dp"
-            android:layout_marginEnd="32dp"
-            android:layout_marginBottom="16dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="24dp"
+            android:layout_marginEnd="16dp"
             android:ems="10"
             android:hint="@string/input_hint_away_team"
             android:inputType="textPersonName"
             android:minHeight="48dp"
-            app:layout_constraintBottom_toTopOf="@+id/saveNewGame_btn"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.5"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/inputHomeTeam" />
 
-        <Button
-            android:id="@+id/saveNewGame_btn"
-            android:layout_width="0dp"
+        <TextView
+            android:id="@+id/date_game_text"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="32dp"
-            android:layout_marginEnd="32dp"
-            android:text="@string/save_new_game_btn"
+            android:text="No date yet."
+            android:textSize="20sp"
+            app:layout_constraintBaseline_toBaselineOf="@+id/pick_a_date_btn"
+            app:layout_constraintStart_toStartOf="parent"
+            tools:text="No date yet." />
+
+        <Button
+            android:id="@+id/saveNewGame_btn"
+            android:layout_width="347dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginBottom="16dp"
             android:onClick="@{() -> viewModel.saveGameClick()}"
+            android:text="@string/save_new_game_btn"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.5"
             app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/pick_a_date_btn"
+            app:layout_constraintVertical_bias="1.0" />
+
+        <Button
+            android:id="@+id/pick_a_date_btn"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="20dp"
+            android:layout_marginEnd="16dp"
+            android:onClick="@{() -> viewModel.chooseDateClick()}"
+            android:text="@string/pick_a_date_button_text"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.85"
+            app:layout_constraintStart_toEndOf="@+id/date_game_text"
             app:layout_constraintTop_toBottomOf="@+id/inputAwayTeam" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>

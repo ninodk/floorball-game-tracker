@@ -2,10 +2,12 @@ package com.example.floorball_game_tracker.screens.game
 
 import android.app.Activity
 import android.content.Context
+import android.os.Build
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.annotation.RequiresApi
 import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
@@ -13,9 +15,10 @@ import com.example.floorball_game_tracker.R
 import com.example.floorball_game_tracker.databinding.FragmentGameBinding
 import timber.log.Timber
 
+@RequiresApi(Build.VERSION_CODES.O)
 class GameFragment : Fragment() {
     private lateinit var binding: FragmentGameBinding
-
+    private lateinit var viewModel: GameViewModel
     override fun onAttach(context: Context) {
         super.onAttach(context)
         Timber.i("onAttach Context")
@@ -31,6 +34,7 @@ class GameFragment : Fragment() {
         Timber.i("onCreate")
     }
 
+    @RequiresApi(Build.VERSION_CODES.O)
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -43,8 +47,10 @@ class GameFragment : Fragment() {
         val appContext = requireActivity().application
         val selectedGame = GameFragmentArgs.fromBundle(requireArguments()).selectedGame
         val viewModelFactory = GameViewModelFactory(selectedGame, appContext)
-        binding.viewModel = ViewModelProvider(this, viewModelFactory)[GameViewModel::class.java]
-        binding.lifecycleOwner = this
+        viewModel = ViewModelProvider(this, viewModelFactory)[GameViewModel::class.java]
+
+        binding.viewModel = viewModel
+        binding.lifecycleOwner = viewLifecycleOwner
 
         return binding.root
     }
@@ -62,6 +68,11 @@ class GameFragment : Fragment() {
     override fun onResume() {
         super.onResume()
         Timber.i("onResume")
+        viewModel.expired.observe(viewLifecycleOwner) {
+            if (it) {
+                viewModel.stopTimer()
+            }
+        }
     }
 
     override fun onPause() {
@@ -77,6 +88,7 @@ class GameFragment : Fragment() {
     override fun onDestroyView() {
         super.onDestroyView()
         Timber.i("onDestroyView")
+        viewModel.stopTimer()
     }
 
     override fun onDestroy() {

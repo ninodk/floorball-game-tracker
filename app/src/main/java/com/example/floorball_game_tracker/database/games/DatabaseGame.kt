@@ -29,7 +29,11 @@ data class DatabaseGame(
     @ColumnInfo(name = "scoreAway")
     var scoreAway: Int,
 
+    @ColumnInfo(name = "dateTime")
+    var dateTime: String,
+
 )
+
 // extensie functie
 fun List<DatabaseGame>.asDomainModel(): List<Game> {
     return map {
@@ -40,7 +44,8 @@ fun List<DatabaseGame>.asDomainModel(): List<Game> {
             awayTeam = it.awayTeam,
             awayTeamLogo = it.awayTeamLogo,
             scoreHome = it.scoreHome,
-            scoreAway = it.scoreAway
+            scoreAway = it.scoreAway,
+            dateTime = it.dateTime
         )
     }
 }

@@ -1,8 +1,10 @@
 package com.example.floorball_game_tracker.screens.game
 
 import android.app.Application
+import android.os.Build
 import android.os.CountDownTimer
 import android.text.format.DateUtils
+import androidx.annotation.RequiresApi
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
@@ -14,6 +16,7 @@ import com.example.floorball_game_tracker.repository.GameRepository
 import kotlinx.coroutines.launch
 import timber.log.Timber
 
+@RequiresApi(Build.VERSION_CODES.O)
 class GameViewModel(game: Game, application: Application) :
     AndroidViewModel(application) {
 
@@ -23,14 +26,16 @@ class GameViewModel(game: Game, application: Application) :
     companion object {
         // The game ends when the time is up
         private const val DONE = 0L
+
         // Number of milliseconds in a second
         private const val ONE_SECOND = 1000L
         private const val ONE_MINUTE = ONE_SECOND * 60L
+
         // A game of Floorball is 60 minutes
         private const val COUNTDOWN_TIME = ONE_MINUTE * 60L
     }
 
-    private val timer: CountDownTimer
+    // private val timer: CountDownTimer
 
     private val _currentTime = MutableLiveData<Long>()
     val currentTime: LiveData<Long>
@@ -83,21 +88,15 @@ class GameViewModel(game: Game, application: Application) :
     val gamePaused: LiveData<Boolean>
         get() = _gamePaused
 
+    var timer: CountDownTimer? = null
+
+    private val _expired = MutableLiveData<Boolean>()
+    val expired: LiveData<Boolean>
+        get() = _expired
+
     init {
-        _selectedGame.value = game
-
         Timber.i("init from gameViewModel is called")
-        timer = object : CountDownTimer(COUNTDOWN_TIME, ONE_SECOND) {
-            override fun onTick(millisUntilFinished: Long) {
-                _currentTime.value = (millisUntilFinished / ONE_SECOND)
-            }
-
-            override fun onFinish() {
-                _currentTime.value = DONE
-                _gameEnded.value = true
-                _gameStarted.value = false
-            }
-        }
+        _selectedGame.value = game
         initializeGame()
     }
 
@@ -110,17 +109,36 @@ class GameViewModel(game: Game, application: Application) :
     }
 
     fun startGame() {
-        timer.start()
+        startTimer()
         _gameStarted.value = true
+    }
+    fun startTimer() {
+        timer?.cancel()
+        timer = null
+        timer = object : CountDownTimer(COUNTDOWN_TIME, ONE_SECOND) {
+            override fun onTick(millisUntilFinished: Long) {
+                _currentTime.value = (millisUntilFinished / ONE_SECOND)
+            }
+            override fun onFinish() {
+                _currentTime.value = DONE
+                _expired.value = true
+                endGame()
+            }
+        }
+        timer?.start()
+    }
+
+    fun stopTimer() {
+        timer?.cancel()
     }
 
     fun pauseGame() {
+        timer?.cancel()
         _gamePaused.value = true
-        timer.cancel()
     }
 
     fun endGame() {
-        timer.cancel()
+        stopTimer()
         _gameEnded.value = true
         _gameStarted.value = false
         _gamePaused.value = false

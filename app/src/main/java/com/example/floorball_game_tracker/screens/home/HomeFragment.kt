@@ -9,10 +9,10 @@ import android.view.ViewGroup
 import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
-import androidx.navigation.Navigation
 import androidx.navigation.findNavController
 import com.example.floorball_game_tracker.R
 import com.example.floorball_game_tracker.databinding.FragmentHomeBinding
+import com.google.android.material.chip.Chip
 import timber.log.Timber
 
 class HomeFragment : Fragment() {
@@ -27,17 +27,17 @@ class HomeFragment : Fragment() {
 
     override fun onAttach(context: Context) {
         super.onAttach(context)
-        Timber.i("onAttach Context")
+        Timber.i("onAttach Context", tag)
     }
 
     override fun onAttach(activity: Activity) {
         super.onAttach(activity)
-        Timber.i("onAttach Activity")
+        Timber.i("onAttach Activity", tag)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        Timber.i("onCreate")
+        Timber.i("onCreate", tag)
     }
 
     override fun onCreateView(
@@ -45,15 +45,21 @@ class HomeFragment : Fragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        Timber.i("onCreateView")
+        Timber.i("onCreateView", tag)
         // Inflate the layout for this fragment
         binding = DataBindingUtil.inflate(inflater, R.layout.fragment_home, container, false)
 
         binding.apply {
             viewModel = this@HomeFragment.viewModel
             lifecycleOwner = this@HomeFragment.viewLifecycleOwner // GameFragment is ViewLifecycleOwner
-            newGameFab?.setOnClickListener(Navigation.createNavigateOnClickListener(R.id.addGameFragment))
+            newGameFab?.setOnClickListener {
+                it.findNavController().navigate(HomeFragmentDirections.actionHomeFragmentToAddGameFragment())
+            }
         }
+        addChips(
+            listOf("Tomorrow", "Today")
+        )
+
         binding.gamesList?.adapter = GameAdapter(
             GamesListener {
                 viewModel.displaySelectedGame(it)
@@ -68,34 +74,56 @@ class HomeFragment : Fragment() {
         return binding.root
     }
 
+    /**
+     * Voor een lijst van chips gaan we voor elk een chip gaan inflaten (op basis van filter_chip layout)
+     *      we zetten properties text en tag erop
+     *      tag geven en of de chip gechecked is geven we mee aan de filter chip functie
+     */
+    private fun addChips(chips: List<String>) {
+        val chipGroup = binding.chipGroup
+        val inflater = LayoutInflater.from(chipGroup?.context)
+        chips.forEach {
+            val chip = inflater.inflate(R.layout.filter_chip, chipGroup, false) as Chip
+            chip.text = it // Today, tomorrow, ...
+            chip.tag = it // elke view heeft een tag waar we laten naar kunnen verwijzen (niet zichtbaar, maar handig als tekst vertaald wordt enz)
+            chip.setOnCheckedChangeListener {
+                button, isChecked ->
+                //
+                viewModel.filterChip(button.tag as String, isChecked) // button.tag == it
+            }
+            // Definiëren van de locatie van de chip binnen de chipgroup
+            chipGroup?.addView(chip)
+        }
+    }
+
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)
-        Timber.i("onActivityCreated")
+        Timber.i("onActivityCreated", tag)
     }
 
     override fun onStart() {
         super.onStart()
-        Timber.i("onStart")
+        Timber.i("onStart", tag)
     }
 
     override fun onResume() {
         super.onResume()
-        Timber.i("onResume")
+        Timber.i("onResume", tag)
     }
 
     override fun onPause() {
         super.onPause()
-        Timber.i("onPause")
+        Timber.i("onPause", tag)
     }
 
     override fun onStop() {
         super.onStop()
-        Timber.i("onStop")
+        Timber.i("onStop", tag)
     }
 
     override fun onDestroyView() {
         super.onDestroyView()
-        Timber.i("onDestroyView")
+        Timber.i("onDestroyView", tag)
     }
 
     override fun onDestroy() {
