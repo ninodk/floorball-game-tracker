@@ -11,6 +11,7 @@ import androidx.annotation.RequiresApi
 import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
+import androidx.navigation.fragment.navArgs
 import com.example.floorball_game_tracker.R
 import com.example.floorball_game_tracker.databinding.FragmentGameBinding
 import timber.log.Timber
@@ -19,6 +20,8 @@ import timber.log.Timber
 class GameFragment : Fragment() {
     private lateinit var binding: FragmentGameBinding
     private lateinit var viewModel: GameViewModel
+    private val args: GameFragmentArgs by navArgs()
+
     override fun onAttach(context: Context) {
         super.onAttach(context)
         Timber.i("onAttach Context")
@@ -45,8 +48,8 @@ class GameFragment : Fragment() {
         binding = DataBindingUtil.inflate(inflater, R.layout.fragment_game, container, false)
         // Get an instance of the appContext to setup the database
         val appContext = requireActivity().application
-        val selectedGame = GameFragmentArgs.fromBundle(requireArguments()).selectedGame
-        val viewModelFactory = GameViewModelFactory(selectedGame, appContext)
+        //val selectedGame = GameFragmentArgs.fromBundle(requireArguments()).selectedGame
+        val viewModelFactory = GameViewModelFactory(args.selectedGame, appContext)
         viewModel = ViewModelProvider(this, viewModelFactory)[GameViewModel::class.java]
 
         binding.viewModel = viewModel
