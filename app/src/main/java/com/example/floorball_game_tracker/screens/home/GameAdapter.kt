@@ -34,6 +34,9 @@ class ViewHolder(val binding: GameListRowItemBinding) : RecyclerView.ViewHolder(
     fun bind(clickListener: GamesListener, gameItem: Game) {
         binding.gameItemHomeText.text = gameItem.homeTeam
         binding.gameItemAwayText.text = gameItem.awayTeam
+        binding.dateTimeText.text = gameItem.dateTime
+        binding.gameListHomeScoreText.text = gameItem.scoreHome.toString()
+        binding.gameListAwayScoreText.text = gameItem.scoreAway.toString()
 
         binding.game = gameItem
         binding.clickListener = clickListener

@@ -2,10 +2,12 @@ package com.example.floorball_game_tracker.screens.home
 
 import android.app.Activity
 import android.content.Context
+import android.os.Build
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.annotation.RequiresApi
 import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
@@ -15,6 +17,7 @@ import com.example.floorball_game_tracker.databinding.FragmentHomeBinding
 import com.google.android.material.chip.Chip
 import timber.log.Timber
 
+@RequiresApi(Build.VERSION_CODES.O)
 class HomeFragment : Fragment() {
     private lateinit var binding: FragmentHomeBinding
 

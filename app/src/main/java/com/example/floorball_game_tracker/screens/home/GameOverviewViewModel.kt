@@ -14,6 +14,7 @@ import com.example.floorball_game_tracker.repository.GameRepository
 import com.example.floorball_game_tracker.screens.utils.GameApiStatus
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
+import timber.log.Timber
 
 @RequiresApi(Build.VERSION_CODES.O)
 class GameOverviewViewModel(application: Application) : ViewModel() {
@@ -94,6 +95,7 @@ class GameOverviewViewModel(application: Application) : ViewModel() {
 
     override fun onCleared() {
         super.onCleared()
+        Timber.i("Game overview model destroyed")
         viewModelScope.cancel()
     }
 }
