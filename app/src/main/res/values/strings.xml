@@ -28,7 +28,7 @@
     <string name="input_hint_away_team">Name Away Team</string>
     <string name="fab_add_a_game">Add a Game</string>
     <string name="games_title_text">Games (%d)</string>
-    <string name="game_item_vs_text">VS</string>
+    <string name="game_item_vs_text" translatable="false">VS</string>
     <string name="api_status_content_text">This is an image that describes the status of a network connection</string>
     <string name="pick_a_date_button_text">Pick a Date</string>
     <string name="empty_create_game_fields">All fields must be filled in.</string>
