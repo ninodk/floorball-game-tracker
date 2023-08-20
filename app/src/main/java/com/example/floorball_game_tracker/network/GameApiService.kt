@@ -15,7 +15,7 @@ interface GameApiService {
 
     @Headers("x-rapidapi-key: 0f6e07b444msh08b37169106220dp16a92ajsn61227b6a18b3")
 
-    @GET("games/?id=1")
+    @GET("games/?league=1&season=2020&timezone=UTC")
     fun getGames(): Deferred<ApiGameContainer>
 
     companion object {

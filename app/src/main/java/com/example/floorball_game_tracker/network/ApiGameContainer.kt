@@ -55,7 +55,6 @@ data class ApiScores(
 fun ApiGameContainer.asDatabaseModel(): Array<DatabaseGame> {
     return response.map {
         DatabaseGame(
-            gameId = it.gameId,
             homeTeam = it.teams.home.homeTeam,
             homeTeamLogo = it.teams.home.homeLogo,
             awayTeam = it.teams.away.awayTeam,

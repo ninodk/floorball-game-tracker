@@ -18,7 +18,6 @@ data class Game(
 
 fun Game.asDatabaseModel(): DatabaseGame {
     return DatabaseGame(
-        gameId = gameId,
         homeTeam = homeTeam,
         homeTeamLogo = homeTeamLogo,
         awayTeam = awayTeam,

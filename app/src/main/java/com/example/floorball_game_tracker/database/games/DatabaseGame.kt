@@ -9,7 +9,7 @@ import com.example.floorball_game_tracker.domain.Game
 data class DatabaseGame(
     @PrimaryKey(autoGenerate = true)
     @ColumnInfo(name = "game_id")
-    var gameId: Long,
+    var gameId: Long = 0L,
 
     @ColumnInfo(name = "homeTeam")
     var homeTeam: String,
