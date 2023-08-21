@@ -19,4 +19,13 @@
     <string name="pauze_game_button">Pause</string>
     <string name="home_team_image_content_description">Image de l\'équipe locale</string>
     <string name="away_team_image_content_description">Image de l\'équipe en déplacement</string>
+    <string name="add_game_title_text">Créez un nouveau jeu!</string>
+    <string name="save_new_game_btn">Sauvegarder</string>
+    <string name="input_hint_home_team">Nom de l\\\'équipe locale</string>
+    <string name="input_hint_away_team">Nom de l\\\'équipe en déplacement</string>
+    <string name="fab_add_a_game">Ajouter un jeu</string>
+    <string name="games_title_text">Jeux (%d)</string>
+    <string name="pick_a_date_button_text">Choisir une date</string>
+    <string name="empty_create_game_fields">Tous les champs doivent être remplis.</string>
+    <string name="api_status_content_text">Il s\'agit d\'une image qui décrit l\'état d\'une connexion réseau.</string>
 </resources>
