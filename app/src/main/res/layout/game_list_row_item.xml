@@ -46,7 +46,6 @@
                 android:layout_marginTop="8dp"
                 android:layout_marginBottom="8dp"
                 android:fontFamily="@font/poppins"
-                android:text="@{game.dateTime}"
                 android:textColor="@color/md_theme_dark_onBackground"
                 tools:text="Date and Time" />
         </LinearLayout>
@@ -111,7 +110,6 @@
             android:layout_marginStart="16dp"
             android:layout_marginTop="16dp"
             android:layout_marginBottom="16dp"
-            android:text="@{@string/score_home_text(game.scoreHome)}"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toEndOf="@+id/game_item_home_image"
             app:layout_constraintTop_toBottomOf="@+id/linearGridItem"
@@ -126,7 +124,6 @@
             android:layout_marginTop="16dp"
             android:layout_marginEnd="16dp"
             android:layout_marginBottom="16dp"
-            android:text="@{@string/score_away_text(game.scoreAway)}"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toStartOf="@+id/game_item_away_image"
             app:layout_constraintTop_toBottomOf="@+id/linearGridItem"

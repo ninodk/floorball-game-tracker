@@ -17,7 +17,7 @@ import kotlinx.coroutines.withContext
 import java.time.LocalDateTime
 
 @RequiresApi(Build.VERSION_CODES.O)
-class GameRepository(private val database: FloorballDatabase) {
+class GameRepository(private val database: FloorballDatabase) : IGameRepository {
 
     /**
      * LiveData database game objecten van de database omzetten in domein objecten met transformations
@@ -30,7 +30,7 @@ class GameRepository(private val database: FloorballDatabase) {
     /**
      * refreshGames() - request naar API en nieuwe versie bewaren in db
      */
-    suspend fun refreshGames() {
+    override suspend fun refreshGames() {
         withContext(Dispatchers.IO) {
             val games = GameApiService.INSTANCE.getGames().await()
             // * - kotlin spread operator, spreads de array in verschillende velden
@@ -38,23 +38,23 @@ class GameRepository(private val database: FloorballDatabase) {
             database.databaseGameDao.insertAll(*games.asDatabaseModel())
         }
     }
-    suspend fun saveGameToDatabase(game: Game) {
+    override suspend fun saveGameToDatabase(game: Game) {
         withContext(Dispatchers.IO) {
             database.databaseGameDao.insert(game.asDatabaseModel())
         }
     }
-    suspend fun getCurrentGameFromDatabase(currentGameId: Long): DatabaseGame? {
+    override suspend fun getCurrentGameFromDatabase(currentGameId: Long): DatabaseGame? {
         return withContext(Dispatchers.IO) {
             database.databaseGameDao.get(currentGameId)
         }
     }
-    suspend fun finishGameAndSaveToDatabase(game: Game) {
+    override suspend fun finishGameAndSaveToDatabase(game: Game) {
         withContext(Dispatchers.IO) {
             database.databaseGameDao.update(game.asDatabaseModel())
         }
     }
 
-    fun getGamesForToday(): LiveData<List<Game>>? {
+    override fun getGamesForToday(): LiveData<List<Game>>? {
         val currentDate = LocalDateTime.now()
         val gamesForToday = Transformations.map(games) { gameList ->
             gameList.filter { game ->
@@ -65,7 +65,7 @@ class GameRepository(private val database: FloorballDatabase) {
         return gamesForToday
     }
 
-    fun getGamesForTomorrow(): LiveData<List<Game>>? {
+    override fun getGamesForTomorrow(): LiveData<List<Game>>? {
         val tomorrowDate = LocalDateTime.now().plusDays(1).toLocalDate()
         val gamesForTomorrow = Transformations.map(games) { gameList ->
             gameList.filter { game ->

@@ -11,12 +11,13 @@
         <!-- TODO: Update blank fragment layout -->
         <ImageView
             android:id="@+id/app_icon_image"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_width="144dp"
+            android:layout_height="144dp"
             android:layout_gravity="center"
             android:layout_marginTop="16dp"
             android:layout_marginBottom="16dp"
-            android:src="@drawable/ic_launcher_background" />
+            android:src="@drawable/ic_baseline_sports_hockey_24"
+            tools:src="@drawable/ic_launcher_background" />
 
         <TextView
             android:id="@+id/appTitle_txt"
@@ -42,7 +43,8 @@
                     style="@style/text_style"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/lorem_ipsum" />
+                    android:text="@string/about_the_app_description"
+                    android:textAlignment="center" />
             </LinearLayout>
         </ScrollView>
 
