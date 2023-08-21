@@ -9,6 +9,8 @@ import androidx.test.espresso.Espresso
 import androidx.test.espresso.assertion.ViewAssertions
 import androidx.test.espresso.matcher.ViewMatchers
 import androidx.test.espresso.matcher.ViewMatchers.withId
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.filters.MediumTest
 import com.example.floorball_game_tracker.data.source.FakeGameRepository
 import com.example.floorball_game_tracker.domain.Game
 import com.example.floorball_game_tracker.repository.GameRepository
@@ -20,11 +22,18 @@ import org.junit.Before
 import org.junit.Test
 import com.example.floorball_game_tracker.R
 import com.example.floorball_game_tracker.screens.home.HomeFragmentDirections
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import org.junit.runner.RunWith
 
 import org.mockito.Mockito.mock
 import org.mockito.Mockito.verify
 
-
+/**
+ * Integration test for the Game (details) screen.
+ */
+@MediumTest
+@RunWith(AndroidJUnit4::class)
+@ExperimentalCoroutinesApi
 class GameFragmentTest {
     private lateinit var repository: IGameRepository
 
