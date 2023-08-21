@@ -1,6 +1,6 @@
 package com.example.floorball_game_tracker.utils
 
-import org.junit.Assert.*
+import org.junit.Assert.assertEquals
 import org.junit.Test
 import java.time.LocalDateTime
 

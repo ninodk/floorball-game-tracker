@@ -3,7 +3,6 @@ package com.example.floorball_game_tracker.data.source
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Transformations
-import androidx.work.ListenableWorker.Result.Success
 import com.example.floorball_game_tracker.database.games.DatabaseGame
 import com.example.floorball_game_tracker.database.games.asDomainModel
 import com.example.floorball_game_tracker.domain.Game
@@ -12,7 +11,7 @@ import com.example.floorball_game_tracker.repository.IGameRepository
 import com.example.floorball_game_tracker.utils.formatStringToLocalDateTime
 import java.time.LocalDateTime
 
-class FakeGameRepository: IGameRepository {
+class FakeGameRepository : IGameRepository {
     var gamesServiceData: LinkedHashMap<String, DatabaseGame> = LinkedHashMap()
 
     private val observableGames = MutableLiveData<List<DatabaseGame>>()
@@ -63,6 +62,4 @@ class FakeGameRepository: IGameRepository {
         }
         return gamesForTomorrow
     }
-
-
 }

@@ -11,14 +11,14 @@ data class ApiGameContainer(
 )
 
 data class ApiGame(
-    @Json(name= "id")
+    @Json(name = "id")
     var apiGameId: Long,
     @Json(name = "date")
     var dateTime: String,
     var teams: ApiTeam,
     var scores: ApiScores,
 
-    )
+)
 
 data class ApiTeam(
     @Json(name = "home")
