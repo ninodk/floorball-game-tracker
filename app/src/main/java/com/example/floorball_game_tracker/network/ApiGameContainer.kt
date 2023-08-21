@@ -11,13 +11,14 @@ data class ApiGameContainer(
 )
 
 data class ApiGame(
-    var gameId: Long = 0L,
+    @Json(name= "id")
+    var apiGameId: Long,
     @Json(name = "date")
     var dateTime: String,
     var teams: ApiTeam,
     var scores: ApiScores,
 
-)
+    )
 
 data class ApiTeam(
     @Json(name = "home")
@@ -55,7 +56,7 @@ data class ApiScores(
 fun ApiGameContainer.asDatabaseModel(): Array<DatabaseGame> {
     return response.map {
         DatabaseGame(
-            gameId = it.gameId,
+            gameId = it.apiGameId,
             homeTeam = it.teams.home.homeTeam,
             homeTeamLogo = it.teams.home.homeLogo,
             awayTeam = it.teams.away.awayTeam,
