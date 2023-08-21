@@ -9,7 +9,7 @@
     <fragment
         android:id="@+id/homeFragment"
         android:name="com.example.floorball_game_tracker.screens.home.HomeFragment"
-        android:label="Home"
+        android:label="@string/home_label_fragment_text"
         tools:layout="@layout/fragment_home"
         >
         <action
@@ -22,7 +22,7 @@
     <fragment
         android:id="@+id/gameFragment"
         android:name="com.example.floorball_game_tracker.screens.game.GameFragment"
-        android:label="Game"
+        android:label="@string/game_label_fragment_text"
         tools:layout="@layout/fragment_game"
         >
         <action
@@ -41,13 +41,13 @@
     <fragment
         android:id="@+id/aboutFragment"
         android:name="com.example.floorball_game_tracker.screens.utils.AboutFragment"
-        android:label="About the App"
+        android:label="@string/about_app_label_fragment_text"
         tools:layout="@layout/fragment_about"
         />
     <fragment
         android:id="@+id/addGameFragment"
         android:name="com.example.floorball_game_tracker.screens.addGame.AddGameFragment"
-        android:label="Add a Game"
+        android:label="@string/add_game_label_fragment_text"
         tools:layout="@layout/fragment_add_game"
         >
         <action
