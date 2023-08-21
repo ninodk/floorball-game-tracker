@@ -10,19 +10,19 @@ import java.util.Date
 import java.util.Locale
 
 @RequiresApi(Build.VERSION_CODES.O)
-fun formatISODateTimeToString(dateTimeString: String): String {
+fun parseAPIdates(dateTimeString: String): String {
     val localDateTime = LocalDateTime.parse(dateTimeString, DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss+00:00"))
-    val formatter = DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM)
+    val formatter = DateTimeFormatter.ofPattern("MMM d, yyyy, hh:mm a").withLocale(Locale.US)
     return localDateTime.format(formatter)
 }
 @RequiresApi(Build.VERSION_CODES.O)
-fun formatLocalDateTimeToString(milliseconds: Long): String {
-    val dateFormat = SimpleDateFormat("MMM d, yyyy, h:mm:ss a", Locale.US)
+fun parseLongToDate(milliseconds: Long): String {
+    val dateFormat = SimpleDateFormat("MMM d, yyyy, hh:mm a", Locale.US)
     val dateTime = Date(milliseconds)
     return dateFormat.format(dateTime)
 }
 @RequiresApi(Build.VERSION_CODES.O)
 fun formatStringToLocalDateTime(dateTime: String): LocalDateTime {
-    val formatter = DateTimeFormatter.ofPattern("MMM d, yyyy, h:mm:ss a")
+    val formatter = DateTimeFormatter.ofPattern("MMM d, yyyy, hh:mm a").withLocale(Locale.US)
     return LocalDateTime.parse(dateTime, formatter)
 }

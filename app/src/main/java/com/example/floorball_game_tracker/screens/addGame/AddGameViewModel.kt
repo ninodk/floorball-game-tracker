@@ -12,7 +12,7 @@ import com.example.floorball_game_tracker.database.FloorballDatabase
 import com.example.floorball_game_tracker.domain.Game
 import com.example.floorball_game_tracker.repository.GameRepository
 import com.example.floorball_game_tracker.utils.Event
-import com.example.floorball_game_tracker.utils.formatLocalDateTimeToString
+import com.example.floorball_game_tracker.utils.parseLongToDate
 import kotlinx.coroutines.launch
 
 @RequiresApi(Build.VERSION_CODES.O)
@@ -67,7 +67,7 @@ class AddGameViewModel(application: Application) : AndroidViewModel(application)
     }
 
     fun datePicked(date: Long) {
-        _parsedDate.value = formatLocalDateTimeToString(date)
+        _parsedDate.value = parseLongToDate(date)
     }
 
     fun saveGame(homeTeam: String, awayTeam: String) {
